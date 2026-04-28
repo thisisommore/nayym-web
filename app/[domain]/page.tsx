@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getSkillMetadata, type SkillMetadata } from '../lib/ens';
 import { downloadAndParseTar, buildTree, type TreeNode } from '../lib/ipfs';
 import { SkillBrowser } from './SkillBrowser';
@@ -8,6 +9,31 @@ function normalizeDomain(domain: string): string {
     return `${domain}.eth`;
   }
   return domain;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ domain: string }>;
+}): Promise<Metadata> {
+  const { domain } = await params;
+  const ensDomain = normalizeDomain(domain);
+  let title = `${ensDomain} skill`;
+  let description = `Browse skills published on ${ensDomain}`;
+
+  try {
+    const metadata = await getSkillMetadata(ensDomain);
+    if (metadata?.description) {
+      description = metadata.description;
+    }
+    if (metadata?.version) {
+      title = `${ensDomain} v${metadata.version} skill`;
+    }
+  } catch {
+    // ignore
+  }
+
+  return { title, description };
 }
 
 export default async function DomainPage({
