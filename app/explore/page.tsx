@@ -1,5 +1,6 @@
 import { fetchDomains } from '../lib/actions';
 import { DomainList } from '../components/DomainList';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 export default async function ExplorePage() {
   const initialDomains = await fetchDomains(0, 20);
@@ -29,7 +30,10 @@ export default async function ExplorePage() {
             naym
           </span>
         </a>
-        <span className="caps">Explore</span>
+        <div className="flex items-center gap-3">
+          <span className="caps">Explore</span>
+          <ThemeToggle />
+        </div>
       </header>
 
       <main className="flex-1 max-w-3xl w-full mx-auto px-6 py-10">

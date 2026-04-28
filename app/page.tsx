@@ -1,22 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { ThemeToggle } from './components/ThemeToggle';
 
 export default function LandingPage() {
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
-
-  useEffect(() => {
-    const mql = window.matchMedia('(prefers-color-scheme: dark)');
-    const apply = () => setTheme(mql.matches ? 'dark' : 'light');
-    apply();
-    mql.addEventListener('change', apply);
-    return () => mql.removeEventListener('change', apply);
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
-
   return (
     <div
       className="min-h-screen grid grid-cols-1 lg:grid-cols-[1.1fr_1fr]"
@@ -115,13 +101,7 @@ export default function LandingPage() {
           style={{ fontSize: '11px', color: 'var(--fg-3)', fontFamily: 'var(--font-mono)' }}
         >
           <span>naym.eth</span>
-          <button
-            onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-            className="px-2 py-1 rounded cursor-pointer"
-            style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}
-          >
-            {theme === 'light' ? 'Dark' : 'Light'}
-          </button>
+          <ThemeToggle />
         </div>
       </div>
 

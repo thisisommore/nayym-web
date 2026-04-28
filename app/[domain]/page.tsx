@@ -3,6 +3,7 @@ import { getSkillMetadata, type SkillMetadata } from '../lib/ens';
 import { downloadAndParseTar, buildTree, type TreeNode } from '../lib/ipfs';
 import { SkillBrowser } from './SkillBrowser';
 import { CopyButton } from './CopyButton';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 function normalizeDomain(domain: string): string {
   if (!domain.includes('.')) {
@@ -88,13 +89,16 @@ export default async function DomainPage({
             naym
           </span>
         </a>
-        <a
-          href="/explore"
-          className="caps no-underline transition-colors hover:text-[var(--fg)]"
-          style={{ color: 'var(--fg-3)' }}
-        >
-          Explore
-        </a>
+        <div className="flex items-center gap-3">
+          <a
+            href="/explore"
+            className="caps no-underline transition-colors hover:text-[var(--fg)]"
+            style={{ color: 'var(--fg-3)' }}
+          >
+            Explore
+          </a>
+          <ThemeToggle />
+        </div>
       </header>
 
       <main className="flex-1 max-w-6xl mx-auto w-full px-6 py-8">
