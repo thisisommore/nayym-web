@@ -49,7 +49,7 @@ export default function LandingPage() {
               border: '1px solid var(--line)',
             }}
           >
-            by ENS
+            Skill Store
           </span>
         </div>
 
