@@ -6,13 +6,13 @@ import type { TreeNode } from '../lib/ipfs';
 function FileIcon({ type }: { type: 'file' | 'directory' }) {
   if (type === 'directory') {
     return (
-      <svg className="w-4 h-4 text-yellow-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+      <svg className="w-4 h-4 shrink-0" style={{ color: '#8ba57d' }} fill="currentColor" viewBox="0 0 20 20">
         <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
       </svg>
     );
   }
   return (
-    <svg className="w-4 h-4 text-zinc-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+    <svg className="w-4 h-4 shrink-0" style={{ color: 'var(--fg-4)' }} fill="currentColor" viewBox="0 0 20 20">
       <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clipRule="evenodd" />
     </svg>
   );
@@ -21,7 +21,8 @@ function FileIcon({ type }: { type: 'file' | 'directory' }) {
 function Chevron({ expanded }: { expanded: boolean }) {
   return (
     <svg
-      className={`w-3 h-3 text-zinc-400 shrink-0 transition-transform ${expanded ? 'rotate-90' : ''}`}
+      className={`w-3 h-3 shrink-0 transition-transform ${expanded ? 'rotate-90' : ''}`}
+      style={{ color: 'var(--fg-4)' }}
       fill="currentColor"
       viewBox="0 0 20 20"
     >
@@ -58,10 +59,19 @@ function TreeItem({
             onSelect(node);
           }
         }}
-        className={`flex items-center gap-1.5 w-full text-left px-2 py-1 rounded text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 ${
-          isSelected ? 'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100' : 'text-zinc-700 dark:text-zinc-300'
-        }`}
-        style={{ paddingLeft: `${depth * 12 + 8}px` }}
+        className="flex items-center gap-1.5 w-full text-left rounded text-[13px] cursor-pointer transition-colors"
+        style={{
+          padding: '5px 8px',
+          paddingLeft: `${depth * 12 + 8}px`,
+          background: isSelected ? 'var(--bg-elev-2)' : 'transparent',
+          color: isSelected ? 'var(--fg)' : 'var(--fg-2)',
+        }}
+        onMouseEnter={(e) => {
+          if (!isSelected) (e.currentTarget as HTMLButtonElement).style.background = 'var(--bg-elev)';
+        }}
+        onMouseLeave={(e) => {
+          if (!isSelected) (e.currentTarget as HTMLButtonElement).style.background = 'transparent';
+        }}
       >
         {node.type === 'directory' && (
           <span onClick={(e) => { e.stopPropagation(); onToggle(node.path); }}>
@@ -72,7 +82,9 @@ function TreeItem({
         <FileIcon type={node.type} />
         <span className="truncate">{node.name}</span>
         {node.type === 'file' && node.size !== undefined && (
-          <span className="text-xs text-zinc-400 ml-auto shrink-0">{formatBytes(node.size)}</span>
+          <span className="text-[10px] ml-auto shrink-0" style={{ color: 'var(--fg-4)', fontFamily: 'var(--font-mono)' }}>
+            {formatBytes(node.size)}
+          </span>
         )}
       </button>
       {node.type === 'directory' && isExpanded && (
@@ -107,7 +119,6 @@ export function SkillBrowser({ tree, cid }: { tree: TreeNode[]; cid: string }) {
   const [selectedNode, setSelectedNode] = useState<TreeNode | null>(null);
   const [expandedPaths, setExpandedPaths] = useState<Set<string>>(() => {
     const set = new Set<string>();
-    // Expand all directories by default
     const expandAll = (nodes: TreeNode[]) => {
       for (const node of nodes) {
         if (node.type === 'directory') {
@@ -138,12 +149,15 @@ export function SkillBrowser({ tree, cid }: { tree: TreeNode[]; cid: string }) {
   };
 
   return (
-    <div className="flex gap-6 h-[calc(100vh-140px)]">
-      <div className="w-80 shrink-0 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-auto">
-        <div className="p-3 border-b border-zinc-200 dark:border-zinc-800">
-          <h2 className="text-sm font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Files</h2>
+    <div className="flex gap-4" style={{ height: 'calc(100vh - 200px)' }}>
+      <div
+        className="w-72 shrink-0 rounded-lg overflow-auto"
+        style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}
+      >
+        <div className="px-3 py-2.5 sticky top-0 z-10" style={{ borderBottom: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
+          <span className="caps">Files</span>
         </div>
-        <div className="p-2">
+        <div className="p-1.5">
           {tree.map((node) => (
             <TreeItem
               key={node.path}
@@ -157,27 +171,47 @@ export function SkillBrowser({ tree, cid }: { tree: TreeNode[]; cid: string }) {
           ))}
         </div>
       </div>
-      <div className="flex-1 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-auto">
+      <div
+        className="flex-1 rounded-lg overflow-auto"
+        style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}
+      >
         {selectedNode?.type === 'file' ? (
           <div className="h-full flex flex-col">
-            <div className="px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
-              <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{selectedNode.path}</span>
+            <div
+              className="px-4 py-3 flex items-center justify-between sticky top-0 z-10"
+              style={{ borderBottom: '1px solid var(--line)', background: 'var(--bg-elev)' }}
+            >
+              <span className="text-[13px] font-medium truncate" style={{ color: 'var(--fg)' }}>
+                {selectedNode.path}
+              </span>
               {selectedNode.size !== undefined && (
-                <span className="text-xs text-zinc-500">{formatBytes(selectedNode.size)}</span>
+                <span className="text-[10px] shrink-0" style={{ color: 'var(--fg-3)', fontFamily: 'var(--font-mono)' }}>
+                  {formatBytes(selectedNode.size)}
+                </span>
               )}
             </div>
-            <pre className="flex-1 p-4 text-sm font-mono text-zinc-700 dark:text-zinc-300 overflow-auto whitespace-pre-wrap">
+            <pre
+              className="flex-1 p-4 text-[12px] overflow-auto"
+              style={{
+                fontFamily: 'var(--font-mono)',
+                color: 'var(--fg-2)',
+                whiteSpace: 'pre-wrap',
+                lineHeight: 1.6,
+              }}
+            >
               {selectedNode.content}
             </pre>
           </div>
         ) : (
-          <div className="h-full flex items-center justify-center text-zinc-400 dark:text-zinc-600">
+          <div className="h-full flex items-center justify-center" style={{ color: 'var(--fg-4)' }}>
             <div className="text-center">
-              <svg className="w-12 h-12 mx-auto mb-3 opacity-50" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="w-10 h-10 mx-auto mb-3 opacity-50" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clipRule="evenodd" />
               </svg>
-              <p className="text-sm">Select a file to view its contents</p>
-              <p className="text-xs mt-1 text-zinc-400">Root CID: {cid}</p>
+              <p className="text-[13px]">Select a file to view its contents</p>
+              <p className="text-[10px] mt-1" style={{ color: 'var(--fg-4)', fontFamily: 'var(--font-mono)' }}>
+                {cid}
+              </p>
             </div>
           </div>
         )}

@@ -25,53 +25,79 @@ export function DomainList({ initialDomains }: { initialDomains: string[] }) {
 
   if (domains.length === 0) {
     return (
-      <p className="text-center text-zinc-500 dark:text-zinc-400 py-12">
+      <p className="text-center py-12" style={{ color: 'var(--fg-3)', fontSize: '13px' }}>
         No skills published yet.
       </p>
     );
   }
 
   return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-        {domains.map((name) => {
-          const slug = name.replace(/\.eth$/i, '');
-          return (
-            <a
-              key={name}
-              href={`/${slug}`}
-              className="group flex items-center gap-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-3 hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-sm transition-all"
+    <div className="space-y-3">
+      {domains.map((name) => {
+        const slug = name.replace(/\.eth$/i, '');
+        return (
+          <a
+            key={name}
+            href={`/${slug}`}
+            className="group flex items-center gap-4 rounded-lg px-4 py-3 no-underline transition-all"
+            style={{
+              border: '1px solid var(--line)',
+              background: 'var(--bg-elev)',
+              color: 'var(--fg)',
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLAnchorElement).style.borderColor = 'var(--line-strong)';
+              (e.currentTarget as HTMLAnchorElement).style.background = 'var(--bg-elev-2)';
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLAnchorElement).style.borderColor = 'var(--line)';
+              (e.currentTarget as HTMLAnchorElement).style.background = 'var(--bg-elev)';
+            }}
+          >
+            <div
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-medium"
+              style={{ background: 'var(--bg-elev-2)', color: 'var(--fg-2)' }}
             >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 font-mono text-sm font-medium">
-                {name.charAt(0).toUpperCase()}
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
-                  {name}
-                </p>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 truncate">
-                  Browse skills
-                </p>
-              </div>
-              <svg
-                className="ml-auto w-4 h-4 text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors shrink-0"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </a>
-          );
-        })}
-      </div>
+              {name.charAt(0).toUpperCase()}
+            </div>
+            <div className="min-w-0">
+              <p className="text-[14px] font-medium truncate" style={{ color: 'var(--fg)' }}>
+                {name}
+              </p>
+              <p className="text-[11px] truncate" style={{ color: 'var(--fg-3)', fontFamily: 'var(--font-mono)' }}>
+                Browse skills
+              </p>
+            </div>
+            <svg
+              className="ml-auto w-4 h-4 shrink-0 transition-transform group-hover:translate-x-1"
+              style={{ color: 'var(--fg-4)' }}
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        );
+      })}
       {hasMore && (
-        <div className="flex justify-center pt-2">
+        <div className="flex justify-center pt-3">
           <button
             onClick={loadMore}
             disabled={loading}
-            className="h-10 px-6 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-50 transition-colors"
+            className="h-10 px-6 rounded-[10px] text-[13px] font-medium cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            style={{
+              border: '1px solid var(--line)',
+              background: 'var(--bg-elev)',
+              color: 'var(--fg-2)',
+            }}
+            onMouseEnter={(e) => {
+              if (!loading) (e.currentTarget as HTMLButtonElement).style.background = 'var(--bg-elev-2)';
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLButtonElement).style.background = 'var(--bg-elev)';
+            }}
           >
             {loading ? 'Loading...' : 'Load More'}
           </button>
