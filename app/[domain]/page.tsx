@@ -1,6 +1,7 @@
 import { getSkillCid } from '../lib/ens';
 import { downloadAndParseTar, buildTree, type TreeNode } from '../lib/ipfs';
 import { SkillBrowser } from './SkillBrowser';
+import { CopyButton } from './CopyButton';
 
 function normalizeDomain(domain: string): string {
   if (!domain.includes('.')) {
@@ -48,9 +49,7 @@ export default async function DomainPage({
           {cid && (
             <div className="flex items-center gap-2 text-sm">
               <span className="text-zinc-500 dark:text-zinc-400">Root Hash:</span>
-              <code className="px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-mono text-xs">
-                {cid}
-              </code>
+              <CopyButton text={cid} />
             </div>
           )}
         </div>
