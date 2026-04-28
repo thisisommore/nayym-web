@@ -27,7 +27,14 @@ const RESOLVER_READ_ABI = [
   },
 ] as const;
 
-export async function getSkillCid(domain: string): Promise<string | null> {
+export interface SkillMetadata {
+  cid: string | null;
+  description: string | null;
+  author: string | null;
+  version: string | null;
+}
+
+export async function getSkillMetadata(domain: string): Promise<SkillMetadata | null> {
   const rpc = process.env.ETH_RPC_URL || DEFAULT_SEPOLIA_RPC;
 
   const publicClient = createPublicClient({
@@ -47,12 +54,34 @@ export async function getSkillCid(domain: string): Promise<string | null> {
     return null;
   }
 
-  const value = await publicClient.readContract({
-    address: resolverAddr,
-    abi: RESOLVER_READ_ABI,
-    functionName: 'text',
-    args: [node, 'skill.cid'],
-  });
+  const keys = ['skill.cid', 'skill.description', 'skill.author', 'skill.version'];
+  const results: Record<string, string> = {};
 
-  return value || null;
+  await Promise.all(
+    keys.map(async (key) => {
+      try {
+        const value = await publicClient.readContract({
+          address: resolverAddr,
+          abi: RESOLVER_READ_ABI,
+          functionName: 'text',
+          args: [node, key],
+        });
+        results[key] = value;
+      } catch {
+        results[key] = '';
+      }
+    })
+  );
+
+  return {
+    cid: results['skill.cid'] || null,
+    description: results['skill.description'] || null,
+    author: results['skill.author'] || null,
+    version: results['skill.version'] || null,
+  };
+}
+
+export async function getSkillCid(domain: string): Promise<string | null> {
+  const metadata = await getSkillMetadata(domain);
+  return metadata?.cid ?? null;
 }
