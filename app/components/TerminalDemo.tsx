@@ -20,6 +20,7 @@ const SCENES: Line[][] = [
     { type: 'output', text: '  ✓ skill.description → AI coding assistant' },
     { type: 'output', text: '  ✓ skill.version     → 1.0.0' },
     { type: 'output', text: '  ✓ skill.author      → neko' },
+    { type: 'output', text: '  ✓ skill.type        → group' },
     { type: 'output', text: '' },
     { type: 'output', text: '  ✨ Published to neko.eth' },
   ],

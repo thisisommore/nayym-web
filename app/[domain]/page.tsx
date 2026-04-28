@@ -131,6 +131,14 @@ export default async function DomainPage({
                 no version
               </span>
             )}
+            {metadata?.type && (
+              <span
+                className="px-2.5 py-0.5 rounded-full text-[11px] font-medium"
+                style={{ background: 'var(--bg-elev-2)', color: 'var(--fg-3)' }}
+              >
+                {metadata.type}
+              </span>
+            )}
             {metadata?.author && (
               <span className="text-[13px]" style={{ color: 'var(--fg-3)' }}>
                 by {metadata.author}

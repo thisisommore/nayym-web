@@ -32,6 +32,7 @@ export interface SkillMetadata {
   description: string | null;
   author: string | null;
   version: string | null;
+  type: 'group' | 'single' | null;
 }
 
 export async function getSkillMetadata(domain: string): Promise<SkillMetadata | null> {
@@ -54,7 +55,7 @@ export async function getSkillMetadata(domain: string): Promise<SkillMetadata | 
     return null;
   }
 
-  const keys = ['skill.cid', 'skill.description', 'skill.author', 'skill.version'];
+  const keys = ['skill.cid', 'skill.description', 'skill.author', 'skill.version', 'skill.type'];
   const results: Record<string, string> = {};
 
   await Promise.all(
@@ -78,6 +79,7 @@ export async function getSkillMetadata(domain: string): Promise<SkillMetadata | 
     description: results['skill.description'] || null,
     author: results['skill.author'] || null,
     version: results['skill.version'] || null,
+    type: (results['skill.type'] as 'group' | 'single') || null,
   };
 }
 
