@@ -89,12 +89,19 @@ export default async function DomainPage({
             >
               {ensDomain}
             </h1>
-            {metadata?.version && (
+            {metadata?.version ? (
               <span
                 className="px-2.5 py-0.5 rounded-full text-[11px] font-medium"
                 style={{ background: 'var(--bg-elev-2)', color: 'var(--fg-3)' }}
               >
                 v{metadata.version}
+              </span>
+            ) : (
+              <span
+                className="px-2.5 py-0.5 rounded-full text-[11px] font-medium"
+                style={{ background: 'var(--bg-elev-2)', color: 'var(--err)' }}
+              >
+                no version
               </span>
             )}
             {metadata?.author && (
