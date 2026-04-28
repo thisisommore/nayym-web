@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Naym — ENS Skill Store",
+  title: "Naym - ENS Skill Store",
   description: "Browse and publish skills on ENS domains",
 };
 

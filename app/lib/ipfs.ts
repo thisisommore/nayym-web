@@ -52,7 +52,7 @@ export async function downloadAndParseTar(cid: string): Promise<IpfsFile[]> {
     return files;
   }
 
-  // No files extracted from tar — the CID might be a single ZIP file
+  // No files extracted from tar - the CID might be a single ZIP file
   // Check if the tar contained a single root-level ZIP file
   const rootZip = await extractRootZipFromTar(buffer);
   if (rootZip && rootZip.length > 0) {

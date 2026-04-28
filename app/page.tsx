@@ -78,7 +78,7 @@ export default function LandingPage() {
               lineHeight: 1.55,
             }}
           >
-            Publish your agent skills to ENS domains. Anyone can browse, inspect, and install them — no registry, no gatekeepers, just on-chain pointers and IPFS content.
+            Publish your agent skills to ENS domains. Anyone can browse, inspect, and install them - no registry, no gatekeepers, just on-chain pointers and IPFS content.
           </p>
 
           <div
