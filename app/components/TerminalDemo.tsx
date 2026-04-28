@@ -47,7 +47,7 @@ const SCENES: Line[][] = [
     { type: 'output', text: '  CID         bafybeib...4j7q2m3' },
     { type: 'output', text: '' },
     { type: 'output', text: '  ✓ Archive downloaded' },
-    { type: 'output', text: '  --yes: overriding all conflicts' },
+    { type: 'output', text: '  ✓ No conflicts' },
     { type: 'output', text: '' },
     { type: 'output', text: '  ✓ 24 files extracted' },
     { type: 'output', text: '' },
