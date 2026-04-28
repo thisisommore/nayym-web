@@ -35,7 +35,7 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="inline-flex items-center gap-0.5 rounded-full p-0.5" style={{ border: '1px solid var(--line)', background: 'var(--bg)' }}>
+      <div className="inline-flex items-center gap-0.5 rounded-full p-[3px]" style={{ border: '1px solid var(--line)', background: 'var(--bg)' }}>
         <span className="w-[26px] h-[26px] rounded-full" />
         <span className="w-[26px] h-[26px] rounded-full" />
         <span className="w-[26px] h-[26px] rounded-full" />
@@ -44,7 +44,7 @@ export function ThemeToggle() {
   }
 
   return (
-    <div className="inline-flex items-center gap-0.5 rounded-full p-0.5" style={{ border: '1px solid var(--line)', background: 'var(--bg)' }}>
+    <div className="inline-flex items-center gap-0.5 rounded-full p-[3px]" style={{ border: '1px solid var(--line)', background: 'var(--bg)' }}>
       {(['light', 'system', 'dark'] as Theme[]).map((t) => (
         <button
           key={t}

@@ -1,6 +1,8 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { ThemeToggle } from './components/ThemeToggle';
+import { fetchLatestPublish } from './lib/actions';
 
 export default function LandingPage() {
   return (
@@ -178,48 +180,59 @@ export default function LandingPage() {
           </a>
         </div>
 
-        <div className="mt-auto pt-6" style={{ borderTop: '1px solid var(--line)' }}>
-          <div className="flex items-center gap-3">
-            <div
-              className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium"
-              style={{ background: 'var(--bg-elev-2)', color: 'var(--fg-2)' }}
-            >
-              N
-            </div>
-            <div>
-              <p className="m-0 text-[13px] font-medium" style={{ color: 'var(--fg)' }}>
-                neko.eth
-              </p>
-              <p className="m-0 text-[11px]" style={{ color: 'var(--fg-3)', fontFamily: 'var(--font-mono)' }}>
-                1 skill published
-              </p>
-            </div>
-            <a
-              href="/neko"
-              className="ml-auto inline-flex items-center gap-1 text-[11px] no-underline px-3 py-1.5 rounded-full transition-colors"
-              style={{
-                fontFamily: 'var(--font-mono)',
-                color: 'var(--fg-2)',
-                border: '1px solid var(--line)',
-                background: 'var(--bg-elev)',
-              }}
-            >
-              View
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </a>
-          </div>
-        </div>
+        <LatestSkillCard />
       </div>
 
-      <style jsx global>{`
-        @keyframes pulse {
-          0% { transform: scale(0.8); opacity: 0.4; }
-          100% { transform: scale(2); opacity: 0; }
-        }
-      `}</style>
+
+    </div>
+  );
+}
+
+function LatestSkillCard() {
+  const [info, setInfo] = useState<{ domain: string; relativeTime: string } | null>(null);
+
+  useEffect(() => {
+    fetchLatestPublish().then(setInfo);
+  }, []);
+
+  const domain = info?.domain ?? 'neko.eth';
+  const initial = domain.charAt(0).toUpperCase();
+  const href = `/${domain.replace(/\.eth$/, '')}`;
+
+  return (
+    <div className="mt-auto pt-6" style={{ borderTop: '1px solid var(--line)' }}>
+      <div className="flex items-center gap-3">
+        <div
+          className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium"
+          style={{ background: 'var(--bg-elev-2)', color: 'var(--fg-2)' }}
+        >
+          {initial}
+        </div>
+        <div>
+          <p className="m-0 text-[13px] font-medium" style={{ color: 'var(--fg)' }}>
+            {domain}
+          </p>
+          <p className="m-0 text-[11px]" style={{ color: 'var(--fg-3)', fontFamily: 'var(--font-mono)' }}>
+            {info ? info.relativeTime : '...'}
+          </p>
+        </div>
+        <a
+          href={href}
+          className="ml-auto inline-flex items-center gap-1 text-[11px] no-underline px-3 py-1.5 rounded-full transition-colors"
+          style={{
+            fontFamily: 'var(--font-mono)',
+            color: 'var(--fg-2)',
+            border: '1px solid var(--line)',
+            background: 'var(--bg-elev)',
+          }}
+        >
+          View
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
     </div>
   );
 }
