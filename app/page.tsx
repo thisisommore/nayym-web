@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { ThemeToggle } from './components/ThemeToggle';
+import { TerminalDemo } from './components/TerminalDemo';
 import { fetchLatestPublish } from './lib/actions';
 
 export default function LandingPage() {
@@ -178,6 +179,10 @@ export default function LandingPage() {
             </svg>
             Download CLI
           </a>
+        </div>
+
+        <div className="mt-2">
+          <TerminalDemo />
         </div>
 
         <LatestSkillCard />
