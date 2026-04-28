@@ -24,7 +24,7 @@ const SCENES: Line[][] = [
     { type: 'output', text: '  ✨ Published to neko.eth' },
   ],
   [
-    { type: 'input', text: 'naym resolve neko.eth' },
+    { type: 'input', text: 'naym install neko.eth' },
     { type: 'output', text: '' },
     { type: 'output', text: '  Domain      neko.eth' },
     { type: 'output', text: '  Version     1.0.0' },
