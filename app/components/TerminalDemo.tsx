@@ -3,14 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 
 interface Line {
-  type: 'prompt' | 'output' | 'cmd';
+  type: 'input' | 'output';
   text: string;
 }
 
 const SCENES: Line[][] = [
   [
-    { type: 'prompt', text: '$ ' },
-    { type: 'cmd', text: 'naym publish neko.eth --ver 1.0.0 --description "AI coding assistant"' },
+    { type: 'input', text: 'naym publish neko.eth --ver 1.0.0 --description "AI coding assistant"' },
     { type: 'output', text: '' },
     { type: 'output', text: '  ▓ Uploading to Lighthouse...' },
     { type: 'output', text: '  ✓ Archive uploaded' },
@@ -25,8 +24,7 @@ const SCENES: Line[][] = [
     { type: 'output', text: '  ✨ Published to neko.eth' },
   ],
   [
-    { type: 'prompt', text: '$ ' },
-    { type: 'cmd', text: 'naym resolve neko.eth' },
+    { type: 'input', text: 'naym resolve neko.eth' },
     { type: 'output', text: '' },
     { type: 'output', text: '  Domain      neko.eth' },
     { type: 'output', text: '  Version     1.0.0' },
@@ -40,8 +38,7 @@ const SCENES: Line[][] = [
     { type: 'output', text: '  ✓ Skill installed to ~/.agents/skills/neko.eth' },
   ],
   [
-    { type: 'prompt', text: '$ ' },
-    { type: 'cmd', text: 'naym explore' },
+    { type: 'input', text: 'naym explore' },
     { type: 'output', text: '' },
     { type: 'output', text: '  Published skills' },
     { type: 'output', text: '  ──────────────────────────────────' },
@@ -87,7 +84,7 @@ export function TerminalDemo() {
         while (lineIndex.current < scene.length && !cancelled) {
           const line = scene[lineIndex.current];
 
-          if (line.type === 'cmd') {
+          if (line.type === 'input') {
             setIsTyping(true);
             charIndex.current = 0;
             while (charIndex.current < line.text.length && !cancelled) {
@@ -98,7 +95,7 @@ export function TerminalDemo() {
               });
             }
             setIsTyping(false);
-            setLines((prev) => [...prev, { type: 'prompt', text: '$ ' }, { type: 'cmd', text: line.text }]);
+            setLines((prev) => [...prev, { type: 'input', text: line.text }]);
             setCurrentCmd('');
             await new Promise((r) => {
               timeoutRef.current = setTimeout(r, 300);
@@ -108,8 +105,6 @@ export function TerminalDemo() {
               timeoutRef.current = setTimeout(r, line.text === '' ? 120 : OUTPUT_DELAY);
             });
             setLines((prev) => [...prev, line]);
-          } else if (line.type === 'prompt') {
-            // prompt is handled together with cmd
           }
 
           lineIndex.current++;
@@ -138,28 +133,6 @@ export function TerminalDemo() {
       containerRef.current.scrollTop = containerRef.current.scrollHeight;
     }
   }, [lines, currentCmd]);
-
-  const renderLine = (line: Line, i: number) => {
-    if (line.type === 'prompt') {
-      return (
-        <span key={i} style={{ color: '#9bc08a' }}>
-          {line.text}
-        </span>
-      );
-    }
-    if (line.type === 'cmd') {
-      return (
-        <span key={i} style={{ color: 'var(--fg)' }}>
-          {line.text}
-        </span>
-      );
-    }
-    return (
-      <span key={i} style={{ color: 'var(--fg-2)' }}>
-        {line.text}
-      </span>
-    );
-  };
 
   return (
     <div
@@ -193,7 +166,14 @@ export function TerminalDemo() {
       >
         {lines.map((line, i) => (
           <div key={i} className="whitespace-pre">
-            {renderLine(line, i)}
+            {line.type === 'input' ? (
+              <>
+                <span style={{ color: '#9bc08a' }}>$ </span>
+                <span style={{ color: 'var(--fg)' }}>{line.text}</span>
+              </>
+            ) : (
+              <span style={{ color: 'var(--fg-2)' }}>{line.text}</span>
+            )}
           </div>
         ))}
 
