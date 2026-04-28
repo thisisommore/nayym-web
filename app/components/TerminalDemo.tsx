@@ -10,7 +10,6 @@ interface Line {
 const SCENES: Line[][] = [
   [
     { type: 'input', text: 'naym publish neko.eth --ver 1.0.0 --type single --path ~/.agents/skills/my-skill' },
-    { type: 'output', text: '' },
     { type: 'output', text: '  ▓ Uploading to Lighthouse (single)...' },
     { type: 'output', text: '  ✓ Archive uploaded' },
     { type: 'output', text: '  ✓ CID: bafybeieuqn62eodxhova3gucfhuzckxl4q65jmtr5g3qw7xegivktpvuhm' },
@@ -24,7 +23,7 @@ const SCENES: Line[][] = [
   ],
   [
     { type: 'input', text: 'naym resolve neko.eth' },
-    { type: 'output', text: '' },
+    { type: 'output', text: '  ▓ Resolving ENS records...' },
     { type: 'output', text: '  ✓ Records resolved' },
     { type: 'output', text: '' },
     { type: 'output', text: '  Domain      neko.eth' },
@@ -38,7 +37,7 @@ const SCENES: Line[][] = [
   ],
   [
     { type: 'input', text: 'naym i alice.eth -y' },
-    { type: 'output', text: '' },
+    { type: 'output', text: '  ▓ Resolving ENS records...' },
     { type: 'output', text: '  ✓ Records resolved' },
     { type: 'output', text: '' },
     { type: 'output', text: '  Domain      alice.eth' },
@@ -46,8 +45,8 @@ const SCENES: Line[][] = [
     { type: 'output', text: '  Version     2.0.0' },
     { type: 'output', text: '  CID         bafybeib...4j7q2m3' },
     { type: 'output', text: '' },
+    { type: 'output', text: '  ▓ Downloading from IPFS...' },
     { type: 'output', text: '  ✓ Archive downloaded' },
-    { type: 'output', text: '  ✓ No conflicts' },
     { type: 'output', text: '' },
     { type: 'output', text: '  ✓ 24 files extracted' },
     { type: 'output', text: '' },
