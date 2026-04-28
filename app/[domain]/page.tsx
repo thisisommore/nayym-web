@@ -26,9 +26,6 @@ export async function generateMetadata({
     if (metadata?.description) {
       description = metadata.description;
     }
-    if (metadata?.version) {
-      title = `${ensDomain} v${metadata.version} skill`;
-    }
   } catch {
     // ignore
   }
