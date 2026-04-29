@@ -143,9 +143,10 @@ export function TerminalDemo() {
       style={{
         border: '1px solid var(--line)',
         background: 'var(--bg-sunken)',
-        fontFamily: 'var(--font-mono)',
+        fontFamily: "'JetBrains Mono', 'Courier New', ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
         fontSize: '12px',
         lineHeight: 1.6,
+        fontVariantEmoji: 'text',
       }}
     >
       {/* Title bar */}
