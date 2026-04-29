@@ -1,0 +1,352 @@
+NAYM WEB APP - DATA INVENTORY FOR UI DESIGNER
+==============================================
+
+This document lists every piece of data available in the naym web application.
+The UI designer should use this as a reference to decide what to show and where.
+All data is real and fetched from live sources (ENS on Sepolia, IPFS, The Graph).
+
+
+---
+
+1. ENS TEXT RECORDS (on-chain data per domain)
+----------------------------------------------
+
+Each ENS domain that has published skills stores these text records on the Sepolia testnet:
+
+- skill.cid
+  - The IPFS content identifier (CID) pointing to the skill archive
+  - Example: bafybeiczxrrbqah5qbxlqo52bc5yroq5wgwrbszbkggty56av3df7ws2ma
+  - Always present for published skills. Absent means no skill published.
+
+- skill.version
+  - Semver version string set during publish
+  - Example: 1.0.0
+  - Optional. May be empty if publisher did not specify --ver.
+
+- skill.description
+  - Free text description of the skill
+  - Example: "Git workflow assistant for crafting commits, resolving merge conflicts"
+  - Optional. Set via --description flag during publish.
+
+- skill.author
+  - Name of the skill author
+  - Example: neko
+  - Optional. Set via --author flag during publish.
+
+- skill.type
+  - Either "group" or "single"
+  - group means the archive contains multiple skills (entire ~/.agents/skills folder)
+  - single means the archive contains one skill only
+  - Example: group
+  - Optional but strongly recommended. Missing type shows a warning on the UI.
+
+How this data is fetched:
+- Server component calls getSkillMetadata(domain) which reads all 5 text records via RPC
+- RPC endpoint: https://ethereum-sepolia-rpc.publicnode.com (configurable)
+- ENS Registry: 0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e
+
+
+---
+
+2. IPFS SKILL ARCHIVE (off-chain file data)
+-------------------------------------------
+
+The skill.cid points to a tar archive on IPFS. When unpacked it contains:
+
+- File tree structure
+  - Directories and files with paths
+  - Example structure for group type:
+    - git-helper/
+      - SKILL.md
+    - docker-helper/
+      - SKILL.md
+    - shell-explainer/
+      - SKILL.md
+  - Example structure for single type:
+    - SKILL.md
+
+- File metadata per file:
+  - name: filename
+  - path: full path within archive
+  - type: "file" or "directory"
+  - size: bytes (for files only)
+  - content: full text content (for files only, loaded on demand)
+
+- Special file: SKILL.md
+  - Every skill has a SKILL.md file
+  - Contains YAML frontmatter with name and description
+  - Contains markdown body with instructions
+  - This is the README equivalent of a skill
+  - Currently shown as raw text in the file browser
+  - Potential: could be rendered as HTML/markdown for better readability
+
+How this data is fetched:
+- Server component calls downloadAndParseTar(cid)
+- Tries multiple IPFS gateways: Lighthouse, ipfs.io, dweb.link, w3s.link
+- Returns array of { path, name, type, size?, content? }
+
+
+---
+
+3. THE GRAPH INDEXED DATA (subgraph queries)
+--------------------------------------------
+
+The Graph indexes ENS text record changes on Sepolia. Available queries:
+
+- All domains with skill.cid
+  - Used by explore page and CLI explore command
+  - Query: resolvers where texts_contains ["skill.cid"]
+  - Returns: list of domain names
+  - Example: ["neko.eth", "smartagent.eth"]
+
+- Latest publish event
+  - Used by landing page to show "latest skill published"
+  - Query: textChangeds where key = "skill.cid", order by blockNumber desc, first = 1
+  - Returns: blockNumber, resolver.domain.name
+  - Block timestamp fetched via eth_getBlockByNumber RPC
+  - Relative time calculated client-side: "just now", "5 min ago", "2 hr ago", "3 days ago"
+
+- Total count of published skills
+  - Derived from the same resolver query
+  - Example: 2 skills indexed on Sepolia
+
+GraphQL endpoint: https://gateway.thegraph.com/api/f6efa2bf436d845c783d71476cb7f68a/subgraphs/id/DmMXLtMZnGbQXASJ7p1jfzLUbBYnYUD9zNBTxpkjHYXV
+
+
+---
+
+4. LANDING PAGE (/) DATA
+------------------------
+
+Available data to display:
+
+- Brand: naym
+- Tagline: "A skill store for the open web."
+- Description paragraph about ENS-native, IPFS-backed skill publishing
+- 4 feature pledges:
+  - 01 ENS-native. Skills are anchored to human-readable names.
+  - 02 IPFS-backed. Content is content-addressed and resilient.
+  - 03 Metadata-rich. Description, author, version in text records.
+  - 04 Open protocol. Anyone can publish or install via CLI.
+
+- Terminal demo (animated, cycles every few seconds):
+  - Scene 1: publish command
+    - Input: naym publish neko.eth --ver 1.0.0 --type single
+    - Output: uploading, archive uploaded, CID, setting records, skill.cid, skill.version, skill.type, published
+  - Scene 2: resolve command
+    - Input: naym resolve neko.eth
+    - Output: resolving, records resolved, domain, type, version, author, description, CID, web link
+  - Scene 3: install command
+    - Input: naym i alice.eth -y
+    - Output: resolving, records resolved, domain info, downloading, archive downloaded, files extracted, installed
+
+- Latest skill publish card:
+  - Domain name (e.g., neko.eth)
+  - Relative time (e.g., "2 hr ago")
+  - Fetched on page load via server action fetchLatestPublish()
+  - Link to domain detail page
+
+- CTAs:
+  - Explore Skills (links to /explore)
+  - Download CLI (links to gitlab repo)
+
+- Theme toggle: light / system / dark
+  - Persists in localStorage as "naym-theme"
+
+
+---
+
+5. EXPLORE PAGE (/explore) DATA
+-------------------------------
+
+Available data to display:
+
+- Header: "Explore Skills"
+- List of all ENS domains with skill.cid
+- For each domain:
+  - Domain name (e.g., neko.eth)
+  - Version (from skill.version text record)
+  - Description (from skill.description text record, truncated)
+  - Type badge (group or single)
+  - Link to detail page
+
+- Pagination:
+  - Currently shows first 10 domains
+  - "10+ more" indicator if more exist
+  - Could be expanded to proper pagination
+
+- Total count: "N skills indexed on Sepolia"
+
+
+---
+
+6. SKILL DETAIL PAGE (/{domain}) DATA
+-------------------------------------
+
+Available data to display (currently shows all of this):
+
+- Domain name (e.g., neko.eth)
+  - Can be split into base name + .eth suffix for styling
+
+- Domain avatar
+  - Currently auto-generated gradient based on domain hash
+  - First letter of domain as initial
+
+- Version badge (e.g., v1.0.0)
+  - Green if present, red "no version" if missing
+
+- Type badge (e.g., group, single)
+  - Neutral if present, red "no type" if missing
+
+- Author (e.g., by neko)
+  - Only shown if present
+
+- Description (e.g., "Test skill publish")
+  - Only shown if present
+
+- Root Hash / CID
+  - Full CID string
+  - Copy button that copies to clipboard
+  - Example: bafybeiczxrrbqah5qbxlqo52bc5yroq5wgwrbszbkggty56av3df7ws2ma
+
+- Install command block
+  - Command: naym install {domain}
+  - Copy button
+  - Styled like a terminal
+
+- File browser (two-panel):
+  - Left: file tree
+    - Directories with folder icons
+    - Files with file icons (color-coded by extension)
+    - File sizes in bytes/KB/MB
+    - Expand/collapse directories
+    - Active file highlight
+  - Right: file preview
+    - File path header
+    - File size
+    - Raw text content for non-markdown files
+    - Markdown rendering for .md files (currently reverted, was implemented)
+    - Empty state: "Select a file to preview" with CID snippet
+
+- Error states:
+  - No skill.cid found for domain
+  - No files in archive
+  - RPC connection errors
+
+- Dynamic metadata:
+  - Page title: "{domain} skill"
+  - Description from skill.description or fallback
+
+
+---
+
+7. CLI COMMANDS (for reference, affects what users expect)
+-----------------------------------------------------------
+
+The web app should visually reflect what the CLI does. Here are all CLI commands:
+
+- naym publish [domain] --ver <ver> --type <group|single> [--path <path>] [--description <text>] [--author <name>]
+  - If domain omitted: fetches domains from The Graph and prompts interactive selection
+  - Uploads to Lighthouse IPFS
+  - Sets ENS text records: skill.cid, skill.version, skill.type, skill.description, skill.author
+  - Shows progress: uploading, setting records, published
+
+- naym resolve <domain>
+  - Dry-run info display
+  - Shows: domain, type, version, author, description, CID, web link
+  - Web link format: https://naymm.xyz/{domain_without_eth}
+
+- naym install <domain> [-y] [--rpc <url>]
+  - Alias: naym i
+  - Resolves ENS records
+  - Downloads tar from IPFS
+  - Detects conflicts with existing skills
+  - Interactive conflict resolution (override/pick/abort)
+  - Extracts flat into ~/.agents/skills/
+  - -y skips "proceed?" prompt only, never auto-overrides conflicts
+
+- naym explore [--rpc <url>]
+  - Lists first 10 skills from The Graph
+  - Shows domain, version, description
+  - Shows "10+ more" if more exist
+
+- naym init
+  - Authentication setup
+  - Option 1: WalletConnect (terminal QR code)
+  - Option 2: Private key (warned, stored in ~/.naym/config.json with 600 perms)
+
+
+---
+
+8. THEME SYSTEM
+---------------
+
+- Three modes: light, system, dark
+- CSS custom properties switch via [data-theme="dark"] attribute
+- localStorage key: "naym-theme"
+- Colors:
+  - Background: #FAFAFA (light) / #0F1012 (dark)
+  - Elevated: #FFFFFF (light) / #1A1B1E (dark)
+  - Text: #0E0E0D (light) / #F2F2F0 (dark)
+  - Secondary text: #3D3D3B (light) / #C7C7C3 (dark)
+  - Muted: #7A7A77 (light) / #8E8E8A (dark)
+  - Borders: #E6E6E3 (light) / #2A2B2F (dark)
+  - Accent green: #8ba57d (light) / same (dark)
+  - Error red: #D32F2F (light) / #EF5350 (dark)
+- Fonts: Inter (sans), Instrument Serif (serif, italic), JetBrains Mono (mono)
+
+
+---
+
+9. ASSETS AND STATIC FILES
+--------------------------
+
+- Favicon: app/favicon.ico
+- Public SVGs: file.svg, globe.svg, next.svg, vercel.svg, window.svg
+- No images or illustrations currently used
+- Potential for: skill icons, author avatars, empty state illustrations
+
+
+---
+
+10. URLs AND ROUTING
+--------------------
+
+- / : Landing page
+- /explore : List all skills
+- /{domain} : Skill detail page (domain may or may not include .eth)
+- Examples: /neko, /neko.eth, /smartagent, /smartagent.eth all work
+
+External links:
+- CLI repo: https://gitlab.com/cc123max/naym
+- Web app repo: https://gitlab.com/cc123max/naym-web
+- Skill web link: https://naymm.xyz/{domain_without_eth}
+
+
+---
+
+11. EXAMPLE DATA FOR TESTING
+----------------------------
+
+Real published skills on Sepolia:
+
+- neko.eth
+  - type: group
+  - version: 1.0.0
+  - author: neko
+  - description: Test skill publish
+  - CID: bafybeiczxrrbqah5qbxlqo52bc5yroq5wgwrbszbkggty56av3df7ws2ma
+  - Contents: 4 skills (git-helper, docker-helper, shell-explainer, code-reviewer)
+
+- smartagent.eth
+  - type: single
+  - version: 1.0.0
+  - author: (empty)
+  - description: (empty)
+  - CID: bafybeibvyrgm5qyyzrnsuq2yokvmaizoitlplslf3tmgmh4gvief6urdla
+  - Contents: 1 skill (git-helper)
+
+
+---
+
+END OF DOCUMENT
