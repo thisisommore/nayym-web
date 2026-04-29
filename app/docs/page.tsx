@@ -283,13 +283,8 @@ npm link`}</Code>
 
           <H3 id="configuration">Configuration</H3>
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
-            naym stores config in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.naym/config.json</code> with 600 permissions. Environment variables:
+            naym stores authentication config in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.naym/config.json</code> with 600 permissions. RPC, IPFS upload, and WalletConnect are all bundled - no extra setup needed.
           </p>
-          <div className="rounded-[10px] overflow-hidden" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
-            <Param name="ETH_RPC_URL" desc="Ethereum RPC endpoint. Default: https://ethereum-sepolia-rpc.publicnode.com" />
-            <Param name="LIGHTHOUSE_API_KEY" desc="Required for publishing. Uploads to IPFS via Lighthouse Web3." />
-            <Param name="WALLETCONNECT_PROJECT_ID" desc="Optional. Overrides demo placeholder for WalletConnect." />
-          </div>
 
           {/* ==================== WHAT IS SKILLS ==================== */}
           <H2 id="what-is-skills">What is Skills</H2>
