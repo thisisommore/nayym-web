@@ -116,7 +116,13 @@ button, input {
   to { transform: translateX(var(--marquee-translate, -50%)); }
 }
 
-@keyframes fade-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0); }
+.fade-section {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-section.in {
+  opacity: 1;
+  transform: none;
 }
