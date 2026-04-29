@@ -115,7 +115,7 @@ button, input {
 .fade-section {
   opacity: 0;
   transform: translateY(6px);
-  transition: opacity 6s ease, transform 6s ease;
+  transition: opacity 3s ease, transform 3s ease;
 }
 
 .fade-section.in {
