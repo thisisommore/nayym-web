@@ -135,7 +135,7 @@ function H3({ children, id }: { children: React.ReactNode; id?: string }) {
 
 function Param({ name, desc, required }: { name: string; desc: string; required?: boolean }) {
   return (
-    <div className="flex gap-3 py-2.5" style={{ borderBottom: '1px solid var(--line-2)' }}>
+    <div className="flex gap-3 px-4 py-2.5" style={{ borderBottom: '1px solid var(--line-2)' }}>
       <code
         className="shrink-0 text-[12.5px]"
         style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg)', minWidth: '160px' }}
