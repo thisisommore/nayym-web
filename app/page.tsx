@@ -6,6 +6,11 @@ import { TerminalDemo } from './components/TerminalDemo';
 import { Marquee } from './components/Marquee';
 import { fetchDomains } from './lib/actions';
 
+const fadeIn = (delay: number): React.CSSProperties => ({
+  opacity: 0,
+  animation: `fade-in 0.7s ease ${delay}s forwards`,
+});
+
 export default function LandingPage() {
   const [domains, setDomains] = useState<string[]>([]);
 
@@ -23,7 +28,7 @@ export default function LandingPage() {
           className="flex flex-col justify-between px-8 py-10 lg:px-14 lg:py-12 relative overflow-hidden"
           style={{ borderRight: '1px solid var(--line)' }}
         >
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5" style={fadeIn(0.4)}>
             <span
               className="w-2.5 h-2.5 rounded-full shrink-0"
               style={{
@@ -49,7 +54,7 @@ export default function LandingPage() {
             </span>
           </div>
 
-          <div className="flex flex-col gap-7 max-w-[560px] mt-16 lg:mt-0">
+          <div className="flex flex-col gap-7 max-w-[560px] mt-16 lg:mt-0" style={fadeIn(0.55)}>
             <h1
               className="m-0"
               style={{
@@ -108,7 +113,7 @@ export default function LandingPage() {
 
           <div
             className="flex justify-between items-end mt-12 lg:mt-0"
-            style={{ fontSize: '11px', color: 'var(--fg-3)', fontFamily: 'var(--font-mono)' }}
+            style={{ fontSize: '11px', color: 'var(--fg-3)', fontFamily: 'var(--font-mono)', ...fadeIn(0.85) }}
           >
             <span>naym.eth</span>
             <ThemeToggle />
@@ -119,7 +124,7 @@ export default function LandingPage() {
         <div className="flex flex-col px-8 py-10 lg:px-14 lg:py-12 relative">
           <div
             className="flex justify-between items-center pb-5"
-            style={{ borderBottom: '1px solid var(--line)' }}
+            style={{ borderBottom: '1px solid var(--line)', ...fadeIn(0.25) }}
           >
             <span className="caps">Get Started</span>
             <span className="inline-flex items-center gap-2" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--fg-2)' }}>
@@ -133,7 +138,7 @@ export default function LandingPage() {
             </span>
           </div>
 
-          <div className="py-8">
+          <div className="py-8" style={fadeIn(0.35)}>
             <h2
               className="m-0 mb-1.5"
               style={{
@@ -151,7 +156,7 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3" style={fadeIn(0.45)}>
             <a
               href="/explore"
               className="inline-flex items-center justify-center gap-2.5 w-full py-3.5 rounded-[10px] border text-[15px] font-medium tracking-tight no-underline transition-all hover:-translate-y-0.5"
@@ -195,7 +200,7 @@ export default function LandingPage() {
             <TerminalDemo />
           </div>
 
-          <div className="mt-auto pt-6" style={{ borderTop: '1px solid var(--line)' }}>
+          <div className="mt-auto pt-6" style={{ borderTop: '1px solid var(--line)', ...fadeIn(0.75) }}>
             <div className="flex items-center gap-2 mb-3 pt-1">
               <span className="caps">Recently published</span>
             </div>
@@ -206,5 +211,3 @@ export default function LandingPage() {
     </div>
   );
 }
-
-
