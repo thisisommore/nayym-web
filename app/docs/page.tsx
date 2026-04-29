@@ -177,13 +177,9 @@ export default function DocsPage() {
           <div className="sticky top-10 flex flex-col" style={{ height: 'calc(100vh - 80px)' }}>
             <a
               href="/"
-              className="inline-flex items-center gap-2 no-underline transition-colors mb-8"
+              className="inline-flex items-center no-underline transition-colors mb-8"
               style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg-3)' }}
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M19 12H5" />
-                <path d="M12 19l-7-7 7-7" />
-              </svg>
               naym
             </a>
             <nav className="flex flex-col gap-0.5 flex-1 overflow-auto">
