@@ -97,10 +97,49 @@ function Code({ children, title }: { children: string; title?: string }) {
   );
 }
 
+function AnchorHeading({
+  children,
+  id,
+  as: Tag,
+  className,
+  style,
+}: {
+  children: React.ReactNode;
+  id: string;
+  as: 'h2' | 'h3';
+  className: string;
+  style: React.CSSProperties;
+}) {
+  const [hovered, setHovered] = useState(false);
+
+  const handleClick = () => {
+    const url = `${window.location.origin}${window.location.pathname}#${id}`;
+    window.history.replaceState(null, '', `#${id}`);
+    navigator.clipboard.writeText(url).catch(() => {});
+  };
+
+  return (
+    <Tag
+      id={id}
+      className={className}
+      style={{ ...style, cursor: 'pointer' }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onClick={handleClick}
+    >
+      <span style={{ color: 'var(--fg-4)', opacity: hovered ? 1 : 0, transition: 'opacity 0.15s ease', marginRight: '0.35em' }}>
+        #
+      </span>
+      {children}
+    </Tag>
+  );
+}
+
 function H2({ children, id }: { children: React.ReactNode; id: string }) {
   return (
-    <h2
+    <AnchorHeading
       id={id}
+      as="h2"
       className="mt-16 mb-5 scroll-mt-28"
       style={{
         fontFamily: 'var(--font-serif)',
@@ -111,14 +150,15 @@ function H2({ children, id }: { children: React.ReactNode; id: string }) {
       }}
     >
       {children}
-    </h2>
+    </AnchorHeading>
   );
 }
 
 function H3({ children, id }: { children: React.ReactNode; id?: string }) {
   return (
-    <h3
-      id={id}
+    <AnchorHeading
+      id={id || ''}
+      as="h3"
       className="mt-10 mb-3 scroll-mt-28"
       style={{
         fontFamily: 'var(--font-mono)',
@@ -129,7 +169,7 @@ function H3({ children, id }: { children: React.ReactNode; id?: string }) {
       }}
     >
       {children}
-    </h3>
+    </AnchorHeading>
   );
 }
 
