@@ -81,6 +81,40 @@ export default async function DomainPage({
           back to all skills
         </a>
 
+        {/* Metadata strip */}
+        {hasData && (
+          <div
+            className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6"
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: '12px',
+              color: 'var(--fg-3)',
+            }}
+          >
+            <span>
+              <span style={{ color: 'var(--fg-4)' }}>Network</span>{' '}
+              <span style={{ color: 'var(--fg)' }}>Sepolia</span>
+            </span>
+            <span style={{ color: 'var(--line)' }}>|</span>
+            <span className="truncate" style={{ maxWidth: '360px' }}>
+              <span style={{ color: 'var(--fg-4)' }}>CID</span>{' '}
+              <span style={{ color: 'var(--fg)' }}>{cid}</span>
+            </span>
+            <span style={{ color: 'var(--line)' }}>|</span>
+            <span className="flex items-center gap-2">
+              <span style={{ color: 'var(--fg-4)' }}>Gateways</span>
+              <span className="flex items-center gap-1.5">
+                {['lighthouse', 'ipfs', 'dweb', 'w3s'].map((g) => (
+                  <span key={g} className="inline-flex items-center gap-1" style={{ color: 'var(--fg)' }}>
+                    <span style={{ color: '#6b8f5e', fontSize: '10px' }}>●</span>
+                    {g}
+                  </span>
+                ))}
+              </span>
+            </span>
+          </div>
+        )}
+
         {/* Title + Install row */}
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5 mb-5">
           {/* Left: avatar + title */}
@@ -172,39 +206,6 @@ export default async function DomainPage({
           <div className="flex flex-col gap-6">
             {/* Full-width tabs */}
             <DetailTabs tree={tree} cid={cid!} metadata={metadata!} />
-
-            {/* Metadata footer */}
-            <div
-              className="flex flex-wrap items-center gap-x-5 gap-y-2 px-5 py-3 rounded-[10px]"
-              style={{
-                border: '1px solid var(--line)',
-                background: 'var(--bg-elev)',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '12px',
-              }}
-            >
-              <span style={{ color: 'var(--fg-3)' }}>
-                <span style={{ color: 'var(--fg-4)' }}>Network</span>{' '}
-                <span style={{ color: 'var(--fg)' }}>Sepolia</span>
-              </span>
-              <span style={{ color: 'var(--line)' }}>|</span>
-              <span className="truncate" style={{ color: 'var(--fg-3)', maxWidth: '320px' }}>
-                <span style={{ color: 'var(--fg-4)' }}>CID</span>{' '}
-                <span style={{ color: 'var(--fg)' }}>{cid}</span>
-              </span>
-              <span style={{ color: 'var(--line)' }}>|</span>
-              <span className="flex items-center gap-2" style={{ color: 'var(--fg-3)' }}>
-                <span style={{ color: 'var(--fg-4)' }}>Gateways</span>
-                <span className="flex items-center gap-1.5">
-                  {['lighthouse', 'ipfs', 'dweb', 'w3s'].map((g) => (
-                    <span key={g} className="inline-flex items-center gap-1" style={{ color: 'var(--fg)' }}>
-                      <span style={{ color: '#6b8f5e', fontSize: '10px' }}>●</span>
-                      {g}
-                    </span>
-                  ))}
-                </span>
-              </span>
-            </div>
           </div>
         ) : (
           <div className="flex items-center justify-center py-24" style={{ color: 'var(--fg-3)' }}>
