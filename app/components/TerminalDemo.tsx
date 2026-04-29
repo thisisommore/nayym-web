@@ -9,6 +9,23 @@ interface Line {
 
 const SCENES: Line[][] = [
   [
+    { type: 'input', text: 'naym i alice.eth -y' },
+    { type: 'output', text: '  ▓ Resolving ENS records...' },
+    { type: 'output', text: '  ✓ Records resolved' },
+    { type: 'output', text: '' },
+    { type: 'output', text: '  Domain      alice.eth' },
+    { type: 'output', text: '  Type        group' },
+    { type: 'output', text: '  Version     2.0.0' },
+    { type: 'output', text: '  CID         bafybeib...4j7q2m3' },
+    { type: 'output', text: '' },
+    { type: 'output', text: '  ▓ Downloading from IPFS...' },
+    { type: 'output', text: '  ✓ Archive downloaded' },
+    { type: 'output', text: '' },
+    { type: 'output', text: '  ✓ 24 files extracted' },
+    { type: 'output', text: '' },
+    { type: 'output', text: '  ✓ Skill installed to ~/.agents/skills/' },
+  ],
+  [
     { type: 'input', text: 'naym publish neko.eth --ver 1.0.0 --type single' },
     { type: 'output', text: '  ▓ Uploading to Lighthouse (single)...' },
     { type: 'output', text: '  ✓ Archive uploaded' },
@@ -34,23 +51,6 @@ const SCENES: Line[][] = [
     { type: 'output', text: '  CID         bafybeie...vktpvuhm' },
     { type: 'output', text: '' },
     { type: 'output', text: '  Web         https://naymm.xyz/neko' },
-  ],
-  [
-    { type: 'input', text: 'naym i alice.eth -y' },
-    { type: 'output', text: '  ▓ Resolving ENS records...' },
-    { type: 'output', text: '  ✓ Records resolved' },
-    { type: 'output', text: '' },
-    { type: 'output', text: '  Domain      alice.eth' },
-    { type: 'output', text: '  Type        group' },
-    { type: 'output', text: '  Version     2.0.0' },
-    { type: 'output', text: '  CID         bafybeib...4j7q2m3' },
-    { type: 'output', text: '' },
-    { type: 'output', text: '  ▓ Downloading from IPFS...' },
-    { type: 'output', text: '  ✓ Archive downloaded' },
-    { type: 'output', text: '' },
-    { type: 'output', text: '  ✓ 24 files extracted' },
-    { type: 'output', text: '' },
-    { type: 'output', text: '  ✓ Skill installed to ~/.agents/skills/' },
   ],
 ];
 
