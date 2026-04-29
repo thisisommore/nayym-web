@@ -14,7 +14,7 @@ const SCENES: Line[][] = [
     { type: 'output', text: '  ✓ Archive uploaded' },
     { type: 'output', text: '  ✓ CID: bafybeieuqn62eodxhova3gucfhuzckxl4q65jmtr5g3qw7xegivktpvuhm' },
     { type: 'output', text: '' },
-    { type: 'output', text: '' },
+    { type: 'output', text: '  ▓ Setting ENS text records...' },
     { type: 'output', text: '  ✓ skill.cid         → bafybeieuqn6...vktpvuhm' },
     { type: 'output', text: '  ✓ skill.version     → 1.0.0' },
     { type: 'output', text: '  ✓ skill.type        → single' },
