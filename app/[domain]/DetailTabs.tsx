@@ -16,13 +16,13 @@ interface DetailTabsProps {
   };
 }
 
-function findReadme(tree: TreeNode[]): TreeNode | null {
+function findSkillMd(tree: TreeNode[]): TreeNode | null {
   for (const node of tree) {
-    if (node.type === 'file' && /^(README|SKILL)\.md$/i.test(node.name)) {
+    if (node.type === 'file' && /^skill\.md$/i.test(node.name)) {
       return node;
     }
     if (node.type === 'directory') {
-      const found = findReadme(node.children);
+      const found = findSkillMd(node.children);
       if (found) return found;
     }
   }
@@ -57,8 +57,20 @@ function FileTreeView({ nodes, depth = 0 }: { nodes: TreeNode[]; depth?: number 
 }
 
 export function DetailTabs({ tree, cid, metadata }: DetailTabsProps) {
-  const [tab, setTab] = useState<'readme' | 'files' | 'ens'>('readme');
-  const readme = findReadme(tree);
+  const isSingle = metadata.type === 'single';
+  const [tab, setTab] = useState<'skill' | 'files' | 'ens'>(isSingle ? 'skill' : 'files');
+  const skillMd = findSkillMd(tree);
+
+  const tabs = isSingle
+    ? [
+        { key: 'skill' as const, label: 'SKILL' },
+        { key: 'files' as const, label: 'Files' },
+        { key: 'ens' as const, label: 'ENS records' },
+      ]
+    : [
+        { key: 'files' as const, label: 'Files' },
+        { key: 'ens' as const, label: 'ENS records' },
+      ];
 
   return (
     <div
@@ -67,14 +79,10 @@ export function DetailTabs({ tree, cid, metadata }: DetailTabsProps) {
     >
       {/* Tabs */}
       <div className="flex" style={{ borderBottom: '1px solid var(--line)', padding: '0 6px' }}>
-        {[
-          { key: 'readme', label: 'README' },
-          { key: 'files', label: 'Files' },
-          { key: 'ens', label: 'ENS records' },
-        ].map((t) => (
+        {tabs.map((t) => (
           <button
             key={t.key}
-            onClick={() => setTab(t.key as typeof tab)}
+            onClick={() => setTab(t.key)}
             className="px-4 py-3.5 cursor-pointer transition-colors"
             style={{
               fontFamily: 'var(--font-mono)',
@@ -95,9 +103,9 @@ export function DetailTabs({ tree, cid, metadata }: DetailTabsProps) {
 
       {/* Content */}
       <div className="p-5">
-        {tab === 'readme' && (
+        {tab === 'skill' && (
           <div>
-            {readme?.content ? (
+            {skillMd?.content ? (
               <pre
                 className="m-0 text-[13px] overflow-auto"
                 style={{
@@ -108,11 +116,11 @@ export function DetailTabs({ tree, cid, metadata }: DetailTabsProps) {
                   maxHeight: '480px',
                 }}
               >
-                {readme.content}
+                {skillMd.content}
               </pre>
             ) : (
               <p style={{ color: 'var(--fg-3)', fontSize: '13.5px' }}>
-                No README preview available. Install to inspect locally.
+                No SKILL preview available. Install to inspect locally.
               </p>
             )}
           </div>
