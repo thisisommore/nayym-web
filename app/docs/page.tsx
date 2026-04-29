@@ -260,7 +260,7 @@ export default function DocsPage() {
 # or
 npm link`}</Code>
 
-          <H3 id="quickstart">Quick start — 4 commands</H3>
+          <H3 id="quickstart">Quick start - 4 commands</H3>
           <div className="flex flex-col gap-0">
             {[
               { cmd: 'naym init', desc: 'Set up authentication (WalletConnect or private key)' },
@@ -296,10 +296,10 @@ npm link`}</Code>
           {/* ==================== WHAT IS SKILLS ==================== */}
           <H2 id="what-is-skills">What is Skills</H2>
           <p style={{ color: 'var(--fg-2)', fontSize: '15px', lineHeight: 1.65, maxWidth: '68ch' }}>
-            A <strong style={{ color: 'var(--fg)' }}>skill</strong> is a reusable capability for an AI agent — a self-contained directory with instructions, context, and logic that tells the agent how to perform a specific task. Skills are packaged, versioned, and distributed through ENS domains.
+            A <strong style={{ color: 'var(--fg)' }}>skill</strong> is a reusable capability for an AI agent - a self-contained directory with instructions, context, and logic that tells the agent how to perform a specific task. Skills are packaged, versioned, and distributed through ENS domains.
           </p>
 
-          <H3 id="skill-md">SKILL.md — the contract</H3>
+          <H3 id="skill-md">SKILL.md - the contract</H3>
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
             Every skill has a <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>SKILL.md</code> at its root. This file is both human-readable documentation and machine-readable metadata.
           </p>
@@ -319,14 +319,14 @@ Explain what each hunk is doing and recommend a resolution.`}</Code>
             <div className="p-4 rounded-[10px]" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
               <span className="text-[12px] font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>Frontmatter</span>
               <p className="m-0 mt-2" style={{ fontSize: '13px', color: 'var(--fg-3)', lineHeight: 1.55 }}>
-                <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>name</code> — identifier used by the system<br />
-                <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>description</code> — trigger text for when to load the skill
+                <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>name</code> - identifier used by the system<br />
+                <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>description</code> - trigger text for when to load the skill
               </p>
             </div>
             <div className="p-4 rounded-[10px]" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
               <span className="text-[12px] font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>Body</span>
               <p className="m-0 mt-2" style={{ fontSize: '13px', color: 'var(--fg-3)', lineHeight: 1.55 }}>
-                Standard markdown. Sections, code blocks, lists, examples — whatever the agent needs to do its job.
+                Standard markdown. Sections, code blocks, lists, examples - whatever the agent needs to do its job.
               </p>
             </div>
           </div>
@@ -424,7 +424,7 @@ Explain what each hunk is doing and recommend a resolution.`}</Code>
           </p>
           <Code title="Usage">naym publish [domain] [options]</Code>
           <div className="rounded-[10px] overflow-hidden" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
-            <Param name="domain" desc="ENS domain (e.g. neko.eth). Optional — omit to pick interactively from your domains." />
+            <Param name="domain" desc="ENS domain (e.g. neko.eth). Optional - omit to pick interactively from your domains." />
             <Param name="--ver &lt;version&gt;" desc="Required. Semver version." required />
             <Param name="--type &lt;type&gt;" desc="group or single. Default: group." />
             <Param name="--path &lt;path&gt;" desc="Path to a single skill folder. Only for --type=single." />
@@ -432,7 +432,7 @@ Explain what each hunk is doing and recommend a resolution.`}</Code>
             <Param name="--author &lt;name&gt;" desc="Skill author." />
             <Param name="--rpc &lt;url&gt;" desc="Ethereum RPC URL." />
           </div>
-          <H3>Example — group</H3>
+          <H3>Example - group</H3>
           <Code title="bash">{`$ naym publish neko.eth --ver 1.0.0 --type group
 ▓ Fetching your ENS domains...
 ✓ 2 domains found
@@ -451,14 +451,14 @@ Enter number: 2
 ✓ skill.version → 1.0.0
 ✓ skill.type    → group
 ✨ Published to neko.eth`}</Code>
-          <H3>Example — single</H3>
+          <H3>Example - single</H3>
           <Code title="bash">{`$ naym publish smartagent.eth --ver 2.0.0 --type single \\
     --path ~/.agents/skills/git-helper`}</Code>
 
           {/* Resolve */}
           <H2 id="resolve">resolve</H2>
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
-            Read skill metadata from an ENS domain. Dry run — no files downloaded.
+            Read skill metadata from an ENS domain. Dry run - no files downloaded.
           </p>
           <Code title="Usage">naym resolve &lt;domain&gt; [options]</Code>
           <div className="rounded-[10px] overflow-hidden" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
@@ -488,7 +488,7 @@ naym i <domain> [options]`}</Code>
             <Param name="-y, --yes" desc="Auto-confirm without prompts. Conflicts still prompt." />
             <Param name="--rpc &lt;url&gt;" desc="Ethereum RPC URL." />
           </div>
-          <H3>Example — clean install</H3>
+          <H3>Example - clean install</H3>
           <Code title="bash">{`$ naym i neko.eth -y
 ▓ Resolving ENS records...
 ✓ Records resolved
@@ -503,7 +503,7 @@ CID         bafybeiczxrr...df7ws2ma
 
 ✓ 24 files extracted
 ✓ Skill installed to ~/.agents/skills/`}</Code>
-          <H3>Example — with conflicts</H3>
+          <H3>Example - with conflicts</H3>
           <Code title="bash">{`$ naym i neko.eth
 ...
 ⚠ Conflicts detected:
@@ -534,7 +534,7 @@ Enter numbers to override (comma-separated), or "all": 1
 Published skills
 ──────────────────────────────────
 neko.eth       1.0.0    Test skill publish
-smartagent.eth 1.0.0    —
+smartagent.eth 1.0.0    -
 
 2 skills indexed on Sepolia`}</Code>
 
