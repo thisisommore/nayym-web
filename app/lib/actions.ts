@@ -1,6 +1,7 @@
 'use server';
 
 import { theGraphClient, GET_RESOLVERS } from './thegraph';
+import { getSkillMetadata, type SkillMetadata } from './ens';
 import { gql } from 'graphql-request';
 
 const GET_LATEST_TEXT_CHANGED = gql`
@@ -45,6 +46,27 @@ interface TextChangedResponse {
 export async function fetchDomains(skip: number, first: number = 20): Promise<string[]> {
   const data = await theGraphClient.request<ResolverResponse>(GET_RESOLVERS, { first, skip });
   return data.resolvers.map((r) => r.domain?.name).filter((name): name is string => Boolean(name));
+}
+
+export interface DomainWithMetadata {
+  domain: string;
+  metadata: SkillMetadata;
+}
+
+export async function fetchDomainsWithMetadata(skip: number, first: number = 20): Promise<DomainWithMetadata[]> {
+  const names = await fetchDomains(skip, first);
+  const results = await Promise.all(
+    names.map(async (domain) => {
+      try {
+        const metadata = await getSkillMetadata(domain);
+        if (!metadata?.cid) return null;
+        return { domain, metadata };
+      } catch {
+        return null;
+      }
+    })
+  );
+  return results.filter((r): r is DomainWithMetadata => r !== null);
 }
 
 export async function fetchLatestPublish(): Promise<{ domain: string; relativeTime: string } | null> {
