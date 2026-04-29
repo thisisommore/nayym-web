@@ -3,6 +3,7 @@ import { getSkillMetadata, type SkillMetadata } from '../lib/ens';
 import { downloadAndParseTar, buildTree, type TreeNode } from '../lib/ipfs';
 import { SkillBrowser } from './SkillBrowser';
 import { CopyButton } from './CopyButton';
+import { InstallBlock } from './InstallBlock';
 import { ThemeToggle } from '../components/ThemeToggle';
 
 function normalizeDomain(domain: string): string {
@@ -163,6 +164,9 @@ export default async function DomainPage({
               <CopyButton text={cid} />
             </div>
           )}
+          <div className="mt-4 max-w-[480px]">
+            <InstallBlock domain={ensDomain} />
+          </div>
         </div>
 
         {error && !hasData ? (
