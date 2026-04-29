@@ -166,7 +166,7 @@ export function TerminalDemo() {
       <div
         ref={containerRef}
         className="px-3 py-3 overflow-y-auto"
-        style={{ height: '220px' }}
+        style={{ height: '280px' }}
       >
         {lines.map((line, i) => (
           <div key={i} className="whitespace-pre">
