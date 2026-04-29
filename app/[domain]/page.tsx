@@ -67,7 +67,6 @@ export default async function DomainPage({
 
   return (
     <div className="min-h-screen flex flex-col" style={{ background: 'var(--bg)' }}>
-      {/* Main */}
       <main className="flex-1 max-w-5xl w-full mx-auto px-6 py-10" style={{ paddingBottom: '60px' }}>
         {/* Back link */}
         <a
@@ -82,62 +81,76 @@ export default async function DomainPage({
           back to all skills
         </a>
 
-        {/* Title row */}
-        <div className="flex items-center gap-4 flex-wrap mb-3">
-          <EnsAvatar name={ensDomain} size={52} />
-          <div>
-            <h1
-              className="m-0"
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontWeight: 600,
-                fontSize: 'clamp(26px, 3vw, 40px)',
-                letterSpacing: '-0.02em',
-                color: 'var(--fg)',
-              }}
-            >
-              {ensDomain}
-            </h1>
-            <div className="flex items-center gap-2 mt-1.5 flex-wrap">
-              {metadata?.type && (
-                <span
-                  className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px]"
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    background: 'var(--bg-elev-2)',
-                    color: 'var(--fg-3)',
-                    border: '1px solid var(--line)',
-                    textTransform: 'lowercase',
-                  }}
-                >
-                  {metadata.type}
-                </span>
-              )}
-              {metadata?.version && (
-                <span
-                  className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px]"
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    background: 'var(--bg-elev-2)',
-                    color: 'var(--fg-3)',
-                    border: '1px solid var(--line)',
-                  }}
-                >
-                  <span className="w-1.5 h-1.5 rounded-full" style={{ background: '#9bc08a' }} />
-                  v{metadata.version}
-                </span>
-              )}
-              {metadata?.author && (
-                <span className="text-[13px]" style={{ color: 'var(--fg-3)' }}>
-                  by {metadata.author}
-                </span>
-              )}
+        {/* Title + Install row */}
+        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5 mb-5">
+          {/* Left: avatar + title */}
+          <div className="flex items-center gap-4 flex-wrap">
+            <EnsAvatar name={ensDomain} size={56} />
+            <div>
+              <h1
+                className="m-0"
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontWeight: 600,
+                  fontSize: 'clamp(26px, 3vw, 40px)',
+                  letterSpacing: '-0.02em',
+                  color: 'var(--fg)',
+                }}
+              >
+                {ensDomain}
+              </h1>
+              <div className="flex items-center gap-2 mt-1.5 flex-wrap">
+                {metadata?.type && (
+                  <span
+                    className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px]"
+                    style={{
+                      fontFamily: 'var(--font-mono)',
+                      background: 'var(--bg-elev-2)',
+                      color: 'var(--fg-3)',
+                      border: '1px solid var(--line)',
+                      textTransform: 'lowercase',
+                    }}
+                  >
+                    {metadata.type}
+                  </span>
+                )}
+                {metadata?.version && (
+                  <span
+                    className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px]"
+                    style={{
+                      fontFamily: 'var(--font-mono)',
+                      background: 'var(--bg-elev-2)',
+                      color: 'var(--fg-3)',
+                      border: '1px solid var(--line)',
+                    }}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full" style={{ background: '#9bc08a' }} />
+                    v{metadata.version}
+                  </span>
+                )}
+                {metadata?.author && (
+                  <span className="text-[13px]" style={{ color: 'var(--fg-3)' }}>
+                    by {metadata.author}
+                  </span>
+                )}
+              </div>
             </div>
           </div>
+
+          {/* Right: install command */}
+          {hasData && (
+            <div className="lg:max-w-[380px] w-full shrink-0">
+              <InstallBlock domain={ensDomain} />
+              <p className="m-0 mt-2" style={{ fontSize: '12px', color: 'var(--fg-3)', lineHeight: 1.5, fontFamily: 'var(--font-mono)' }}>
+                Resolves ENS, downloads from IPFS, extracts to <span style={{ color: 'var(--fg)' }}>~/.agents/skills/</span>
+              </p>
+            </div>
+          )}
         </div>
 
+        {/* Description */}
         {metadata?.description && (
-          <p className="m-0 mb-6" style={{ color: 'var(--fg-2)', fontSize: '15px', maxWidth: '56ch', lineHeight: 1.55 }}>
+          <p className="m-0 mb-8" style={{ color: 'var(--fg-2)', fontSize: '15px', maxWidth: '64ch', lineHeight: 1.6 }}>
             {metadata.description}
           </p>
         )}
@@ -156,97 +169,41 @@ export default async function DomainPage({
             <p style={{ color: 'var(--fg-3)', fontSize: '13px' }}>{error}</p>
           </div>
         ) : hasData ? (
-          <div
-            className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-6"
-          >
-            {/* Left: tabs */}
-            <div>
-              <DetailTabs tree={tree} cid={cid!} metadata={metadata!} />
-            </div>
+          <div className="flex flex-col gap-6">
+            {/* Full-width tabs */}
+            <DetailTabs tree={tree} cid={cid!} metadata={metadata!} />
 
-            {/* Right: sidebar */}
-            <div className="flex flex-col gap-4">
-              {/* Install */}
-              <div
-                className="rounded-[12px] overflow-hidden"
-                style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}
-              >
-                <div
-                  className="px-4 py-3 flex items-center justify-between"
-                  style={{ borderBottom: '1px solid var(--line)' }}
-                >
-                  <span
-                    className="text-[11px] font-semibold uppercase tracking-wider"
-                    style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}
-                  >
-                    Install
-                  </span>
-                </div>
-                <div className="p-4">
-                  <InstallBlock domain={ensDomain} />
-                  <p className="m-0 mt-3" style={{ fontSize: '12.5px', color: 'var(--fg-3)', lineHeight: 1.55 }}>
-                    Resolves the ENS records, downloads from IPFS, and extracts to{' '}
-                    <span className="font-mono" style={{ color: 'var(--fg)' }}>~/.agents/skills/</span>.
-                  </p>
-                </div>
-              </div>
-
-              {/* On-chain */}
-              <div
-                className="rounded-[12px] overflow-hidden"
-                style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}
-              >
-                <div
-                  className="px-4 py-3 flex items-center justify-between"
-                  style={{ borderBottom: '1px solid var(--line)' }}
-                >
-                  <span
-                    className="text-[11px] font-semibold uppercase tracking-wider"
-                    style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}
-                  >
-                    On-chain
-                  </span>
-                </div>
-                <div className="p-4">
-                  <dl
-                    className="grid gap-y-2.5 gap-x-3"
-                    style={{ gridTemplateColumns: '90px 1fr', fontFamily: 'var(--font-mono)', fontSize: '12.5px' }}
-                  >
-                    <dt style={{ color: 'var(--fg-4)' }}>Domain</dt>
-                    <dd className="m-0" style={{ color: 'var(--fg)' }}>{ensDomain}</dd>
-                    <dt style={{ color: 'var(--fg-4)' }}>Network</dt>
-                    <dd className="m-0" style={{ color: 'var(--fg-3)' }}>Sepolia · 11155111</dd>
-                    <dt style={{ color: 'var(--fg-4)' }}>CID</dt>
-                    <dd className="m-0 break-all" style={{ color: 'var(--fg)', fontSize: '11.5px' }}>{cid}</dd>
-                  </dl>
-                </div>
-              </div>
-
-              {/* Gateways */}
-              <div
-                className="rounded-[12px] overflow-hidden"
-                style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}
-              >
-                <div
-                  className="px-4 py-3 flex items-center justify-between"
-                  style={{ borderBottom: '1px solid var(--line)' }}
-                >
-                  <span
-                    className="text-[11px] font-semibold uppercase tracking-wider"
-                    style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}
-                  >
-                    Gateways
-                  </span>
-                </div>
-                <div className="p-4 flex flex-col gap-2">
-                  {['lighthouseweb3.xyz', 'ipfs.io', 'dweb.link', 'w3s.link'].map((g) => (
-                    <div key={g} className="flex items-center justify-between" style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px' }}>
-                      <span style={{ color: 'var(--fg)' }}>{g}</span>
-                      <span style={{ color: '#6b8f5e', fontSize: '11px' }}>● ok</span>
-                    </div>
+            {/* Metadata footer */}
+            <div
+              className="flex flex-wrap items-center gap-x-5 gap-y-2 px-5 py-3 rounded-[10px]"
+              style={{
+                border: '1px solid var(--line)',
+                background: 'var(--bg-elev)',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '12px',
+              }}
+            >
+              <span style={{ color: 'var(--fg-3)' }}>
+                <span style={{ color: 'var(--fg-4)' }}>Network</span>{' '}
+                <span style={{ color: 'var(--fg)' }}>Sepolia</span>
+              </span>
+              <span style={{ color: 'var(--line)' }}>|</span>
+              <span className="truncate" style={{ color: 'var(--fg-3)', maxWidth: '320px' }}>
+                <span style={{ color: 'var(--fg-4)' }}>CID</span>{' '}
+                <span style={{ color: 'var(--fg)' }}>{cid}</span>
+              </span>
+              <span style={{ color: 'var(--line)' }}>|</span>
+              <span className="flex items-center gap-2" style={{ color: 'var(--fg-3)' }}>
+                <span style={{ color: 'var(--fg-4)' }}>Gateways</span>
+                <span className="flex items-center gap-1.5">
+                  {['lighthouse', 'ipfs', 'dweb', 'w3s'].map((g) => (
+                    <span key={g} className="inline-flex items-center gap-1" style={{ color: 'var(--fg)' }}>
+                      <span style={{ color: '#6b8f5e', fontSize: '10px' }}>●</span>
+                      {g}
+                    </span>
                   ))}
-                </div>
-              </div>
+                </span>
+              </span>
             </div>
           </div>
         ) : (

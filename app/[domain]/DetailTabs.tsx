@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { SkillBrowser } from './SkillBrowser';
+
 import type { TreeNode } from '../lib/ipfs';
 
 interface DetailTabsProps {
@@ -202,11 +202,11 @@ export function DetailTabs({ tree, cid, metadata }: DetailTabsProps) {
         {tab === 'files' && (
           <div>
             {tree.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-0" style={{ minHeight: '300px' }}>
+              <div className="grid grid-cols-1 sm:grid-cols-[260px_1fr] gap-0" style={{ minHeight: '360px' }}>
                 {/* Tree */}
                 <div
                   className="pr-3 pb-3 sm:pb-0 sm:pr-4 overflow-auto"
-                  style={{ maxHeight: '480px', borderRight: '1px solid var(--line)' }}
+                  style={{ maxHeight: '560px', borderRight: '1px solid var(--line)' }}
                 >
                   <FileTreeView
                     nodes={tree}
@@ -217,7 +217,7 @@ export function DetailTabs({ tree, cid, metadata }: DetailTabsProps) {
                   />
                 </div>
                 {/* Viewer */}
-                <div className="pl-0 sm:pl-4 overflow-auto" style={{ maxHeight: '480px' }}>
+                <div className="pl-0 sm:pl-4 overflow-auto" style={{ maxHeight: '560px' }}>
                   {selectedFile ? (
                     <div>
                       <div
