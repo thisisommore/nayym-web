@@ -67,6 +67,23 @@ Fetched from IPFS. Tar archive containing skill files.
   - YAML frontmatter: name, description
   - Markdown body: instructions
 
+- Archive format
+  - Primary: tar (with root CID directory stripped)
+  - Fallback: zip (if tar contains a single root zip file)
+  - Fallback: raw single file
+
+- File sorting
+  - directories first, then files
+  - alphabetical within each group
+
+- IPFS gateways (tried in order)
+  - https://united-walrus-r80im.lighthouseweb3.xyz/ipfs
+  - https://ipfs.io/ipfs
+  - https://dweb.link/ipfs
+  - https://w3s.link/ipfs
+
+- Download timeout: 60 seconds per gateway
+
 
 ---
 
@@ -77,6 +94,8 @@ Fetched from ENS subgraph.
 
 - All domains with skill.cid
   - Example: ["neko.eth", "smartagent.eth"]
+  - Paginated with first/skip parameters
+  - Currently fetches 20 per request
 
 - Latest publish event
   - blockNumber
@@ -86,6 +105,8 @@ Fetched from ENS subgraph.
 
 - Total published skill count
   - Example: 2
+
+- GraphQL endpoint: https://gateway.thegraph.com/api/f6efa2bf436d845c783d71476cb7f68a/subgraphs/id/DmMXLtMZnGbQXASJ7p1jfzLUbBYnYUD9zNBTxpkjHYXV
 
 
 ---
@@ -152,6 +173,16 @@ Three animated CLI scenes cycling in the UI.
   - Explore Skills
   - Download CLI
 - Install command template: naym install {domain}
+- Search placeholder: "Enter ENS name (e.g. neku)"
+- Search button: "Browse"
+- Domain list subtitle: "Browse skills"
+- Load more button: "Load More"
+- Loading state: "Loading..."
+- Empty state: "No skills published yet."
+- Explore header: "Published Skills"
+- Explore subtitle: "ENS domains with skill.cid text records"
+- Page title: "Naym - ENS Skill Store"
+- Page description: "Browse skills published on ENS domains"
 
 
 ---
@@ -175,6 +206,8 @@ What the CLI does. The web UI should reflect this behavior.
   - Alias: naym i
   - Resolves ENS, downloads from IPFS, extracts to ~/.agents/skills/
   - -y skips proceed prompt only. Conflicts always prompt interactively.
+  - Conflict data: incoming top-level dirs vs existing dirs in ~/.agents/skills
+  - Override options: override all, pick individually, abort
 
 - naym explore
   - Lists first 10 skills from The Graph.
@@ -182,11 +215,30 @@ What the CLI does. The web UI should reflect this behavior.
 
 - naym init
   - Auth setup: WalletConnect (terminal QR) or private key.
+  - WalletConnect metadata: name "naym", description "ENS Skills Store CLI"
+  - Config stored at: ~/.naym/config.json
+  - Config file permissions: 600
+  - Connection timeout: 2 minutes
 
 
 ---
 
-7. EXAMPLE DOMAINS (real data on Sepolia)
+7. SYSTEM DETAILS
+-----------------
+
+- Network: Sepolia testnet
+- ENS Registry: 0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e
+- Chain ID: 11155111
+- Default RPC: https://ethereum-sepolia-rpc.publicnode.com
+- IPFS upload: Lighthouse (https://lighthouse-web3.xyz)
+- Install destination: ~/.agents/skills/
+- Config directory: ~/.naym/
+- Theme storage key: naym-theme
+
+
+---
+
+8. EXAMPLE DOMAINS (real data on Sepolia)
 -----------------------------------------
 
 - neko.eth
