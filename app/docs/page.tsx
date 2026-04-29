@@ -604,9 +604,16 @@ smartagent.eth 1.0.0    -
                 Terminal QR code. Scan with MetaMask, Rainbow, etc. 2-minute timeout. Recommended for production.
               </p>
             </div>
-            <div className="p-4 rounded-[10px]" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
-              <span className="text-[12px] font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>Private Key</span>
-              <p className="m-0 mt-2" style={{ fontSize: '13px', color: 'var(--fg-3)', lineHeight: 1.55 }}>
+            <div className="p-4 rounded-[10px]" style={{ border: '1px solid #d4a03a', background: 'rgba(212,160,58,0.06)' }}>
+              <div className="flex items-center gap-2 mb-2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4a03a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                  <path d="M12 9v4" />
+                  <path d="M12 17h.01" />
+                </svg>
+                <span className="text-[12px] font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-mono)', color: '#d4a03a' }}>Private Key</span>
+              </div>
+              <p className="m-0" style={{ fontSize: '13px', color: 'var(--fg-3)', lineHeight: 1.55 }}>
                 Only for testing. Use a burner wallet - key is stored in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>~/.naym/config.json</code> with 600 permissions.
               </p>
             </div>
