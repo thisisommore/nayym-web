@@ -29,37 +29,110 @@ function findSkillMd(tree: TreeNode[]): TreeNode | null {
   return null;
 }
 
-function FileTreeView({ nodes, depth = 0 }: { nodes: TreeNode[]; depth?: number }) {
+function FileTreeView({
+  nodes,
+  depth = 0,
+  selectedPath,
+  onSelect,
+  expanded,
+  onToggle,
+}: {
+  nodes: TreeNode[];
+  depth?: number;
+  selectedPath: string | null;
+  onSelect: (node: TreeNode) => void;
+  expanded: Set<string>;
+  onToggle: (path: string) => void;
+}) {
   if (!nodes || nodes.length === 0) return null;
   return (
     <div style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', lineHeight: 1.85 }}>
-      {nodes.map((node) => (
-        <div key={node.path}>
-          <div className="flex items-center gap-2.5 py-0.5">
-            <span style={{ paddingLeft: `${depth * 18}px` }} />
-            {node.type === 'directory' ? (
-              <>
-                <span style={{ color: '#9bc08a' }}>▸</span>
-                <span style={{ color: 'var(--fg)', fontWeight: 500 }}>{node.name}/</span>
-              </>
-            ) : (
-              <>
-                <span style={{ color: 'var(--fg-4)' }}>─</span>
-                <span style={{ color: 'var(--fg-3)' }}>{node.name}</span>
-              </>
+      {nodes.map((node) => {
+        const isExpanded = expanded.has(node.path);
+        const isSelected = selectedPath === node.path;
+        return (
+          <div key={node.path}>
+            <div
+              className="flex items-center gap-2 py-0.5 rounded-sm cursor-pointer"
+              style={{
+                paddingLeft: `${depth * 16}px`,
+                background: isSelected && node.type === 'file' ? 'var(--bg-sunken)' : 'transparent',
+              }}
+              onClick={() => {
+                if (node.type === 'directory') {
+                  onToggle(node.path);
+                } else {
+                  onSelect(node);
+                }
+              }}
+            >
+              {node.type === 'directory' ? (
+                <>
+                  <span style={{ color: '#9bc08a', width: 14, textAlign: 'center' }}>
+                    {isExpanded ? '▾' : '▸'}
+                  </span>
+                  <span style={{ color: 'var(--fg)', fontWeight: 500 }}>{node.name}/</span>
+                </>
+              ) : (
+                <>
+                  <span style={{ color: 'var(--fg-4)', width: 14, textAlign: 'center' }}>─</span>
+                  <span style={{ color: isSelected ? 'var(--fg)' : 'var(--fg-3)' }}>{node.name}</span>
+                </>
+              )}
+            </div>
+            {node.type === 'directory' && isExpanded && (
+              <FileTreeView
+                nodes={node.children}
+                depth={depth + 1}
+                selectedPath={selectedPath}
+                onSelect={onSelect}
+                expanded={expanded}
+                onToggle={onToggle}
+              />
             )}
           </div>
-          {node.type === 'directory' && <FileTreeView nodes={node.children} depth={depth + 1} />}
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
+}
+
+function findFirstFile(nodes: TreeNode[]): TreeNode | null {
+  for (const node of nodes) {
+    if (node.type === 'file') return node;
+    const found = findFirstFile(node.children);
+    if (found) return found;
+  }
+  return null;
+}
+
+function getAllDirPaths(nodes: TreeNode[]): string[] {
+  const paths: string[] = [];
+  for (const node of nodes) {
+    if (node.type === 'directory') {
+      paths.push(node.path);
+      paths.push(...getAllDirPaths(node.children));
+    }
+  }
+  return paths;
 }
 
 export function DetailTabs({ tree, cid, metadata }: DetailTabsProps) {
   const isSingle = metadata.type === 'single';
   const [tab, setTab] = useState<'skill' | 'files' | 'ens'>(isSingle ? 'skill' : 'files');
   const skillMd = findSkillMd(tree);
+
+  const [selectedFile, setSelectedFile] = useState<TreeNode | null>(findFirstFile(tree));
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set(getAllDirPaths(tree)));
+
+  const toggleDir = (path: string) => {
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(path)) next.delete(path);
+      else next.add(path);
+      return next;
+    });
+  };
 
   const tabs = isSingle
     ? [
@@ -129,7 +202,66 @@ export function DetailTabs({ tree, cid, metadata }: DetailTabsProps) {
         {tab === 'files' && (
           <div>
             {tree.length > 0 ? (
-              <FileTreeView nodes={tree} />
+              <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-0" style={{ minHeight: '300px' }}>
+                {/* Tree */}
+                <div
+                  className="pr-3 pb-3 sm:pb-0 sm:pr-4 overflow-auto"
+                  style={{ maxHeight: '480px', borderRight: '1px solid var(--line)' }}
+                >
+                  <FileTreeView
+                    nodes={tree}
+                    selectedPath={selectedFile?.path ?? null}
+                    onSelect={setSelectedFile}
+                    expanded={expanded}
+                    onToggle={toggleDir}
+                  />
+                </div>
+                {/* Viewer */}
+                <div className="pl-0 sm:pl-4 overflow-auto" style={{ maxHeight: '480px' }}>
+                  {selectedFile ? (
+                    <div>
+                      <div
+                        className="flex items-center justify-between mb-3 pb-2"
+                        style={{ borderBottom: '1px solid var(--line)' }}
+                      >
+                        <span
+                          className="text-[12.5px] font-medium truncate"
+                          style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg)' }}
+                        >
+                          {selectedFile.path}
+                        </span>
+                        {selectedFile.size !== undefined && (
+                          <span className="text-[11px] shrink-0 ml-3" style={{ color: 'var(--fg-4)', fontFamily: 'var(--font-mono)' }}>
+                            {selectedFile.size.toLocaleString()} bytes
+                          </span>
+                        )}
+                      </div>
+                      {selectedFile.content !== undefined ? (
+                        <pre
+                          className="m-0 text-[12.5px] overflow-auto"
+                          style={{
+                            fontFamily: 'var(--font-mono)',
+                            color: 'var(--fg-2)',
+                            whiteSpace: 'pre-wrap',
+                            lineHeight: 1.7,
+                            wordBreak: 'break-word',
+                          }}
+                        >
+                          {selectedFile.content}
+                        </pre>
+                      ) : (
+                        <p style={{ color: 'var(--fg-3)', fontSize: '13px' }}>
+                          Binary file — content not available for preview.
+                        </p>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="flex items-center justify-center h-full" style={{ color: 'var(--fg-4)', fontSize: '13px' }}>
+                      Select a file to view its contents
+                    </div>
+                  )}
+                </div>
+              </div>
             ) : (
               <p style={{ color: 'var(--fg-3)', fontSize: '13.5px' }}>No files found.</p>
             )}
