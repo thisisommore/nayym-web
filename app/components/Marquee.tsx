@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 const PALETTES = [
   ['#8ba57d', '#6b8f5e'],
@@ -26,13 +26,49 @@ interface MarqueeProps {
 }
 
 export function Marquee({ domains, compact }: MarqueeProps) {
-  const items = useMemo(() => {
-    const list = domains.length > 0 ? domains : ['neko.eth', 'smartagent.eth'];
-    // duplicate for seamless loop
-    return [...list, ...list];
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [copies, setCopies] = useState(2);
+  const hasMeasured = useRef(false);
+
+  const baseList = useMemo(() => {
+    return domains.length > 0 ? domains : ['neko.eth', 'smartagent.eth'];
   }, [domains]);
 
-  if (items.length === 0) return null;
+  // Reset measurement when domains change
+  useEffect(() => {
+    hasMeasured.current = false;
+  }, [domains.length]);
+
+  // Measure content width and calculate needed copies
+  useEffect(() => {
+    if (hasMeasured.current) return;
+    const el = containerRef.current;
+    if (!el) return;
+
+    const totalWidth = el.scrollWidth;
+    const oneCopyWidth = totalWidth / copies;
+    const viewportWidth = window.innerWidth;
+
+    // We need enough copies so one copy spans at least the viewport.
+    // Then we add one more duplicate for seamless looping.
+    const needed = Math.max(2, Math.ceil(viewportWidth / oneCopyWidth) + 1);
+
+    if (needed !== copies) {
+      setCopies(needed);
+    } else {
+      hasMeasured.current = true;
+    }
+  }, [copies]);
+
+  const allItems = useMemo(() => {
+    return Array.from({ length: copies }, () => baseList).flat();
+  }, [baseList, copies]);
+
+  if (allItems.length === 0) return null;
+
+  // With N copies, animate from 0 to -(N-1)/N * 100%
+  const translatePct = -((copies - 1) / copies) * 100;
+  const duration = Math.max(20, allItems.length * 2.5); // scale speed with item count
 
   return (
     <div
@@ -46,13 +82,15 @@ export function Marquee({ domains, compact }: MarqueeProps) {
       }}
     >
       <div
+        ref={containerRef}
         className="flex gap-3.5"
         style={{
           width: 'max-content',
-          animation: 'marquee-scroll 40s linear infinite',
+          animation: `marquee-scroll ${duration}s linear infinite`,
+          ['--marquee-translate' as string]: `${translatePct}%`,
         }}
       >
-        {items.map((domain, i) => {
+        {allItems.map((domain, i) => {
           const [c1, c2] = pal(domain);
           const slug = domain.replace(/\.eth$/, '');
           return (
