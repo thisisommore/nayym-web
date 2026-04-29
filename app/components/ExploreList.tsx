@@ -79,8 +79,8 @@ export function ExploreList({ initialDomains }: ExploreListProps) {
       >
         {/* Search */}
         <div
-          className="flex items-center gap-2.5 flex-1 min-w-[220px] h-9 px-3.5 rounded-lg transition-colors focus-within:border-[var(--fg-2)]"
-          style={{ border: '1px solid var(--line)', background: 'var(--bg)' }}
+          className="flex items-center gap-2.5 flex-1 min-w-[220px] h-9 px-3.5 rounded-lg transition-colors border border-[var(--line)] focus-within:border-[var(--fg-2)]"
+          style={{ background: 'var(--bg)' }}
         >
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--fg-4)', flex: 'none' }}>
             <circle cx="11" cy="11" r="7" />
