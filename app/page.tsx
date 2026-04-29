@@ -192,8 +192,8 @@ export default function LandingPage() {
             <TerminalDemo />
           </div>
 
-          <div className="mt-auto pt-5" style={{ borderTop: '1px solid var(--line)' }}>
-            <div className="flex items-center gap-2 mb-3">
+          <div className="mt-auto pt-6" style={{ borderTop: '1px solid var(--line)' }}>
+            <div className="flex items-center gap-2 mb-3 pt-1">
               <span className="caps">Recently published</span>
             </div>
             <Marquee domains={domains} compact />
