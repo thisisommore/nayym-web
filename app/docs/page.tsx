@@ -692,6 +692,9 @@ Enter 1 or 2: 1
                 </svg>
                 <span className="text-[12px] font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-mono)', color: '#d4a03a' }}>Private Key</span>
               </div>
+              <p className="m-0 mb-2" style={{ fontSize: '12.5px', color: '#d4a03a', lineHeight: 1.55 }}>
+                Only for testing. Use a burner wallet.
+              </p>
               <ol className="m-0 pl-4 flex flex-col gap-1" style={{ fontSize: '13px', color: 'var(--fg-3)', lineHeight: 1.6 }}>
                 <li>Key stored in ~/.naym/config.json</li>
                 <li>viem privateKeyToAccount derives account</li>
