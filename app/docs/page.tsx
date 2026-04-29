@@ -256,7 +256,6 @@ export default function DocsPage() {
 
           <H3 id="install-cli">Install the CLI</H3>
           <Code title="bash">{`npm install -g naym
-# or
 npm link`}</Code>
 
           <H3 id="quickstart">Quick start - 4 commands</H3>
