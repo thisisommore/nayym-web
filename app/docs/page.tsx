@@ -140,7 +140,14 @@ function AnchorHeading({
       >
         #
       </span>
-      {children}
+      <span
+        style={{
+          borderBottom: hovered ? '1px solid var(--line-strong)' : '1px solid transparent',
+          transition: 'border-color 0.15s ease',
+        }}
+      >
+        {children}
+      </span>
     </Tag>
   );
 }
