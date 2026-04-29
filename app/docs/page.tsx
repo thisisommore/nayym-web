@@ -174,7 +174,7 @@ export default function DocsPage() {
       <div className="flex-1 max-w-6xl w-full mx-auto px-6 py-10 flex gap-10" style={{ paddingBottom: '100px' }}>
         {/* Sidebar */}
         <aside className="hidden lg:block w-[220px] shrink-0">
-          <div className="sticky top-10">
+          <div className="sticky top-10 flex flex-col" style={{ height: 'calc(100vh - 80px)' }}>
             <a
               href="/"
               className="inline-flex items-center gap-2 no-underline transition-colors mb-8"
@@ -186,7 +186,7 @@ export default function DocsPage() {
               </svg>
               naym
             </a>
-            <nav className="flex flex-col gap-0.5">
+            <nav className="flex flex-col gap-0.5 flex-1 overflow-auto">
               {TOC.map((item) => {
                 const isActive = active === item.id;
                 return (
@@ -214,6 +214,9 @@ export default function DocsPage() {
                 );
               })}
             </nav>
+            <div className="flex justify-center pt-4 pb-2">
+              <ThemeToggle />
+            </div>
           </div>
         </aside>
 
@@ -652,10 +655,6 @@ Enter 1 or 2: 1
         </main>
       </div>
 
-      {/* Bottom theme toggle */}
-      <div className="flex justify-center pb-8">
-        <ThemeToggle />
-      </div>
     </div>
   );
 }
