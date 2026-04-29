@@ -188,7 +188,10 @@ export default function LandingPage() {
             </a>
           </div>
 
-          <div className="mt-2 flex-1 min-h-0">
+          <div
+            className="mt-6 flex-1 min-h-0 pt-6"
+            style={{ borderTop: '1px solid var(--line)' }}
+          >
             <TerminalDemo />
           </div>
 
