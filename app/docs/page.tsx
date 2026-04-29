@@ -334,10 +334,13 @@ Explain what each hunk is doing and recommend a resolution.`}</Code>
               <p className="m-0" style={{ fontSize: '13.5px', color: 'var(--fg-3)', lineHeight: 1.6 }}>
                 Publish your entire <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>~/.agents/skills/</code> directory. Multiple skills under one ENS domain. Best for a personal or team skill library.
               </p>
-              <Code>~/.agents/skills/
-  git-helper/SKILL.md
-  docker-helper/SKILL.md
-  shell-explainer/SKILL.md</Code>
+              <Code title="What gets published">{`my-skills/
+├── git-helper/
+│   └── SKILL.md
+├── docker-helper/
+│   └── SKILL.md
+└── shell-explainer/
+    └── SKILL.md`}</Code>
             </div>
             <div className="p-5 rounded-[12px]" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
               <div className="flex items-center gap-2 mb-3">
@@ -347,8 +350,8 @@ Explain what each hunk is doing and recommend a resolution.`}</Code>
               <p className="m-0" style={{ fontSize: '13.5px', color: 'var(--fg-3)', lineHeight: 1.6 }}>
                 Publish one skill folder. One ENS domain, one skill. Best for focused, shareable tools with their own identity and versioning.
               </p>
-              <Code>git-helper/
-  SKILL.md</Code>
+              <Code title="What gets published">{`git-helper/
+└── SKILL.md`}</Code>
             </div>
           </div>
 
