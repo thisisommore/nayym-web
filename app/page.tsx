@@ -17,7 +17,7 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen flex flex-col" style={{ background: 'var(--bg)' }}>
-      <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] flex-1">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] flex-1">
         {/* LEFT */}
         <div
           className="flex flex-col justify-between px-8 py-10 lg:px-14 lg:py-12 relative overflow-hidden"
