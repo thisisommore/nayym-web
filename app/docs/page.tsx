@@ -122,12 +122,22 @@ function AnchorHeading({
     <Tag
       id={id}
       className={className}
-      style={{ ...style, cursor: 'pointer' }}
+      style={{ ...style, cursor: 'pointer', position: 'relative' }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onClick={handleClick}
     >
-      <span style={{ color: 'var(--fg-4)', opacity: hovered ? 1 : 0, transition: 'opacity 0.15s ease', marginRight: '0.35em' }}>
+      <span
+        style={{
+          position: 'absolute',
+          right: '100%',
+          paddingRight: '0.35em',
+          color: 'var(--fg-4)',
+          opacity: hovered ? 1 : 0,
+          transition: 'opacity 0.15s ease',
+          whiteSpace: 'nowrap',
+        }}
+      >
         #
       </span>
       {children}
