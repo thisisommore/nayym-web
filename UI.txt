@@ -38,7 +38,7 @@ Each ENS domain that has published skills stores these text records on the Sepol
   - group means the archive contains multiple skills (entire ~/.agents/skills folder)
   - single means the archive contains one skill only
   - Example: group
-  - Optional but strongly recommended. Missing type shows a warning on the UI.
+  - Optional but strongly recommended.
 
 How this data is fetched:
 - Server component calls getSkillMetadata(domain) which reads all 5 text records via RPC
@@ -77,8 +77,6 @@ The skill.cid points to a tar archive on IPFS. When unpacked it contains:
   - Contains YAML frontmatter with name and description
   - Contains markdown body with instructions
   - This is the README equivalent of a skill
-  - Currently shown as raw text in the file browser
-  - Potential: could be rendered as HTML/markdown for better readability
 
 How this data is fetched:
 - Server component calls downloadAndParseTar(cid)
@@ -118,9 +116,9 @@ GraphQL endpoint: https://gateway.thegraph.com/api/f6efa2bf436d845c783d71476cb7f
 4. LANDING PAGE (/) DATA
 ------------------------
 
-Available data to display:
+Available data:
 
-- Brand: naym
+- Brand name: naym
 - Tagline: "A skill store for the open web."
 - Description paragraph about ENS-native, IPFS-backed skill publishing
 - 4 feature pledges:
@@ -150,30 +148,26 @@ Available data to display:
   - Explore Skills (links to /explore)
   - Download CLI (links to gitlab repo)
 
-- Theme toggle: light / system / dark
-  - Persists in localStorage as "naym-theme"
-
 
 ---
 
 5. EXPLORE PAGE (/explore) DATA
 -------------------------------
 
-Available data to display:
+Available data:
 
 - Header: "Explore Skills"
 - List of all ENS domains with skill.cid
 - For each domain:
   - Domain name (e.g., neko.eth)
   - Version (from skill.version text record)
-  - Description (from skill.description text record, truncated)
-  - Type badge (group or single)
+  - Description (from skill.description text record)
+  - Type (group or single)
   - Link to detail page
 
 - Pagination:
   - Currently shows first 10 domains
   - "10+ more" indicator if more exist
-  - Could be expanded to proper pagination
 
 - Total count: "N skills indexed on Sepolia"
 
@@ -183,50 +177,34 @@ Available data to display:
 6. SKILL DETAIL PAGE (/{domain}) DATA
 -------------------------------------
 
-Available data to display (currently shows all of this):
+Available data:
 
 - Domain name (e.g., neko.eth)
-  - Can be split into base name + .eth suffix for styling
+  - Can be split into base name + .eth suffix
 
-- Domain avatar
-  - Currently auto-generated gradient based on domain hash
-  - First letter of domain as initial
+- Version (e.g., 1.0.0)
+  - May be empty
 
-- Version badge (e.g., v1.0.0)
-  - Green if present, red "no version" if missing
+- Type (group or single)
+  - May be empty
 
-- Type badge (e.g., group, single)
-  - Neutral if present, red "no type" if missing
-
-- Author (e.g., by neko)
-  - Only shown if present
+- Author (e.g., neko)
+  - May be empty
 
 - Description (e.g., "Test skill publish")
-  - Only shown if present
+  - May be empty
 
-- Root Hash / CID
+- CID
   - Full CID string
-  - Copy button that copies to clipboard
   - Example: bafybeiczxrrbqah5qbxlqo52bc5yroq5wgwrbszbkggty56av3df7ws2ma
 
-- Install command block
-  - Command: naym install {domain}
-  - Copy button
-  - Styled like a terminal
+- Install command
+  - naym install {domain}
 
-- File browser (two-panel):
-  - Left: file tree
-    - Directories with folder icons
-    - Files with file icons (color-coded by extension)
-    - File sizes in bytes/KB/MB
-    - Expand/collapse directories
-    - Active file highlight
-  - Right: file preview
-    - File path header
-    - File size
-    - Raw text content for non-markdown files
-    - Markdown rendering for .md files (currently reverted, was implemented)
-    - Empty state: "Select a file to preview" with CID snippet
+- File browser data:
+  - File tree: directories and files with names, paths, types, sizes
+  - File content: raw text for any selected file
+  - SKILL.md: markdown content with YAML frontmatter
 
 - Error states:
   - No skill.cid found for domain
@@ -278,55 +256,8 @@ The web app should visually reflect what the CLI does. Here are all CLI commands
 
 ---
 
-8. THEME SYSTEM
----------------
-
-- Three modes: light, system, dark
-- CSS custom properties switch via [data-theme="dark"] attribute
-- localStorage key: "naym-theme"
-- Colors:
-  - Background: #FAFAFA (light) / #0F1012 (dark)
-  - Elevated: #FFFFFF (light) / #1A1B1E (dark)
-  - Text: #0E0E0D (light) / #F2F2F0 (dark)
-  - Secondary text: #3D3D3B (light) / #C7C7C3 (dark)
-  - Muted: #7A7A77 (light) / #8E8E8A (dark)
-  - Borders: #E6E6E3 (light) / #2A2B2F (dark)
-  - Accent green: #8ba57d (light) / same (dark)
-  - Error red: #D32F2F (light) / #EF5350 (dark)
-- Fonts: Inter (sans), Instrument Serif (serif, italic), JetBrains Mono (mono)
-
-
----
-
-9. ASSETS AND STATIC FILES
---------------------------
-
-- Favicon: app/favicon.ico
-- Public SVGs: file.svg, globe.svg, next.svg, vercel.svg, window.svg
-- No images or illustrations currently used
-- Potential for: skill icons, author avatars, empty state illustrations
-
-
----
-
-10. URLs AND ROUTING
---------------------
-
-- / : Landing page
-- /explore : List all skills
-- /{domain} : Skill detail page (domain may or may not include .eth)
-- Examples: /neko, /neko.eth, /smartagent, /smartagent.eth all work
-
-External links:
-- CLI repo: https://gitlab.com/cc123max/naym
-- Web app repo: https://gitlab.com/cc123max/naym-web
-- Skill web link: https://naymm.xyz/{domain_without_eth}
-
-
----
-
-11. EXAMPLE DATA FOR TESTING
-----------------------------
+8. EXAMPLE DATA FOR TESTING
+---------------------------
 
 Real published skills on Sepolia:
 
