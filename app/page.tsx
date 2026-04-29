@@ -200,9 +200,9 @@ function LatestSkillCard() {
     fetchLatestPublish().then(setInfo);
   }, []);
 
-  const domain = info?.domain ?? 'neko.eth';
-  const initial = domain.charAt(0).toUpperCase();
-  const href = `/${domain.replace(/\.eth$/, '')}`;
+  const domain = info?.domain;
+  const initial = domain ? domain.charAt(0).toUpperCase() : '…';
+  const href = domain ? `/${domain.replace(/\.eth$/, '')}` : '/explore';
 
   return (
     <div className="mt-auto pt-6" style={{ borderTop: '1px solid var(--line)' }}>
@@ -215,10 +215,10 @@ function LatestSkillCard() {
         </div>
         <div>
           <p className="m-0 text-[13px] font-medium" style={{ color: 'var(--fg)' }}>
-            {domain}
+            {domain ?? '…'}
           </p>
           <p className="m-0 text-[11px]" style={{ color: 'var(--fg-3)', fontFamily: 'var(--font-mono)' }}>
-            {info ? info.relativeTime : '...'}
+            {info ? info.relativeTime : '…'}
           </p>
         </div>
         <a

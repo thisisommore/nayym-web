@@ -9,7 +9,7 @@ interface Line {
 
 const SCENES: Line[][] = [
   [
-    { type: 'input', text: 'naym publish neko.eth --ver 1.0.0 --type single --path ~/.agents/skills/my-skill' },
+    { type: 'input', text: 'naym publish neko.eth --ver 1.0.0 --type single' },
     { type: 'output', text: '  ▓ Uploading to Lighthouse (single)...' },
     { type: 'output', text: '  ✓ Archive uploaded' },
     { type: 'output', text: '  ✓ CID: bafybeieuqn62eodxhova3gucfhuzckxl4q65jmtr5g3qw7xegivktpvuhm' },
