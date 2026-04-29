@@ -1,18 +1,66 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { ThemeToggle } from '../components/ThemeToggle';
 
-const SECTIONS = [
-  { id: 'getting-started', label: 'Getting Started' },
-  { id: 'what-is-skills', label: 'What is Skills' },
-  { id: 'commands', label: 'Commands' },
-  { id: 'publish', label: 'publish' },
-  { id: 'resolve', label: 'resolve' },
-  { id: 'install', label: 'install' },
-  { id: 'explore', label: 'explore' },
-  { id: 'init', label: 'init' },
-  { id: 'architecture', label: 'System Architecture' },
+interface TocItem {
+  id: string;
+  label: string;
+  level: number;
+}
+
+const TOC: TocItem[] = [
+  { id: 'getting-started', label: 'Getting Started', level: 1 },
+  { id: 'install-cli', label: 'Install the CLI', level: 2 },
+  { id: 'quickstart', label: 'Quick start', level: 2 },
+  { id: 'configuration', label: 'Configuration', level: 2 },
+  { id: 'what-is-skills', label: 'What is Skills', level: 1 },
+  { id: 'skill-md', label: 'SKILL.md', level: 2 },
+  { id: 'group-vs-single', label: 'Group vs Single', level: 2 },
+  { id: 'how-it-works', label: 'How it works', level: 2 },
+  { id: 'commands', label: 'Commands', level: 1 },
+  { id: 'publish', label: 'publish', level: 1 },
+  { id: 'resolve', label: 'resolve', level: 1 },
+  { id: 'install', label: 'install', level: 1 },
+  { id: 'explore', label: 'explore', level: 1 },
+  { id: 'init', label: 'init', level: 1 },
+  { id: 'architecture', label: 'System Architecture', level: 1 },
+  { id: 'the-flow', label: 'The flow', level: 2 },
+  { id: 'tech-stack', label: 'Tech stack', level: 2 },
+  { id: 'authentication', label: 'Authentication', level: 2 },
+  { id: 'error-handling', label: 'Error handling', level: 2 },
 ];
+
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState<string>(ids[0] || '');
+
+  useEffect(() => {
+    const observers: IntersectionObserver[] = [];
+    const handle = (entries: IntersectionObserverEntry[]) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          setActive(entry.target.id);
+        }
+      }
+    };
+    // Observe each heading
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const obs = new IntersectionObserver(handle, {
+        rootMargin: '-15% 0px -70% 0px',
+        threshold: 0,
+      });
+      obs.observe(el);
+      observers.push(obs);
+    }
+    return () => {
+      for (const obs of observers) obs.disconnect();
+    };
+  }, [ids]);
+
+  return active;
+}
 
 function Code({ children, title }: { children: string; title?: string }) {
   return (
@@ -53,7 +101,7 @@ function H2({ children, id }: { children: React.ReactNode; id: string }) {
   return (
     <h2
       id={id}
-      className="mt-16 mb-5 scroll-mt-24"
+      className="mt-16 mb-5 scroll-mt-28"
       style={{
         fontFamily: 'var(--font-serif)',
         fontSize: 'clamp(26px, 3vw, 36px)',
@@ -67,10 +115,11 @@ function H2({ children, id }: { children: React.ReactNode; id: string }) {
   );
 }
 
-function H3({ children }: { children: React.ReactNode }) {
+function H3({ children, id }: { children: React.ReactNode; id?: string }) {
   return (
     <h3
-      className="mt-10 mb-3"
+      id={id}
+      className="mt-10 mb-3 scroll-mt-28"
       style={{
         fontFamily: 'var(--font-mono)',
         fontSize: '14px',
@@ -118,6 +167,8 @@ function Pill({ children }: { children: React.ReactNode }) {
 }
 
 export default function DocsPage() {
+  const active = useActiveSection(TOC.map((t) => t.id));
+
   return (
     <div className="min-h-screen flex flex-col" style={{ background: 'var(--bg)' }}>
       <div className="flex-1 max-w-6xl w-full mx-auto px-6 py-10 flex gap-10" style={{ paddingBottom: '100px' }}>
@@ -136,24 +187,32 @@ export default function DocsPage() {
               naym
             </a>
             <nav className="flex flex-col gap-0.5">
-              {SECTIONS.map((s) => (
-                <a
-                  key={s.id}
-                  href={`#${s.id}`}
-                  className="px-2.5 py-1.5 rounded-md text-[12.5px] no-underline transition-colors"
-                  style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-3)' }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLAnchorElement).style.color = 'var(--fg)';
-                    (e.currentTarget as HTMLAnchorElement).style.background = 'var(--bg-elev-2)';
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLAnchorElement).style.color = 'var(--fg-3)';
-                    (e.currentTarget as HTMLAnchorElement).style.background = 'transparent';
-                  }}
-                >
-                  {s.label}
-                </a>
-              ))}
+              {TOC.map((item) => {
+                const isActive = active === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    className="rounded-md text-[12.5px] no-underline transition-colors"
+                    style={{
+                      fontFamily: 'var(--font-mono)',
+                      color: isActive ? 'var(--fg)' : 'var(--fg-3)',
+                      background: isActive ? 'var(--bg-elev-2)' : 'transparent',
+                      padding: '5px 10px',
+                      paddingLeft: item.level === 2 ? '22px' : '10px',
+                      fontWeight: isActive ? 500 : 400,
+                    }}
+                    onMouseEnter={(e) => {
+                      if (!isActive) (e.currentTarget as HTMLAnchorElement).style.color = 'var(--fg)';
+                    }}
+                    onMouseLeave={(e) => {
+                      if (!isActive) (e.currentTarget as HTMLAnchorElement).style.color = 'var(--fg-3)';
+                    }}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
             </nav>
           </div>
         </aside>
@@ -196,12 +255,12 @@ export default function DocsPage() {
             naym is a command-line tool that lets you publish AI agent skills to an ENS domain, discover skills others have published, and install them locally. Skills are stored on IPFS and indexed through ENS text records.
           </p>
 
-          <H3>Install the CLI</H3>
+          <H3 id="install-cli">Install the CLI</H3>
           <Code title="bash">{`npm install -g naym
 # or
 npm link`}</Code>
 
-          <H3>Quick start — 4 commands</H3>
+          <H3 id="quickstart">Quick start — 4 commands</H3>
           <div className="flex flex-col gap-0">
             {[
               { cmd: 'naym init', desc: 'Set up authentication (WalletConnect or private key)' },
@@ -224,7 +283,7 @@ npm link`}</Code>
             ))}
           </div>
 
-          <H3>Configuration</H3>
+          <H3 id="configuration">Configuration</H3>
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
             naym stores config in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.naym/config.json</code> with 600 permissions. Environment variables:
           </p>
@@ -240,7 +299,7 @@ npm link`}</Code>
             A <strong style={{ color: 'var(--fg)' }}>skill</strong> is a reusable capability for an AI agent — a self-contained directory with instructions, context, and logic that tells the agent how to perform a specific task. Skills are packaged, versioned, and distributed through ENS domains.
           </p>
 
-          <H3>SKILL.md — the contract</H3>
+          <H3 id="skill-md">SKILL.md — the contract</H3>
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
             Every skill has a <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>SKILL.md</code> at its root. This file is both human-readable documentation and machine-readable metadata.
           </p>
@@ -272,7 +331,7 @@ Explain what each hunk is doing and recommend a resolution.`}</Code>
             </div>
           </div>
 
-          <H3>Group vs Single</H3>
+          <H3 id="group-vs-single">Group vs Single</H3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-5 rounded-[12px]" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
               <div className="flex items-center gap-2 mb-3">
@@ -300,7 +359,7 @@ Explain what each hunk is doing and recommend a resolution.`}</Code>
             </div>
           </div>
 
-          <H3>How it works</H3>
+          <H3 id="how-it-works">How it works</H3>
           <div className="flex flex-col gap-0">
             {[
               { title: 'Write', desc: 'Create a skill folder with SKILL.md and any supporting files.' },
@@ -519,7 +578,7 @@ Enter 1 or 2: 1
             naym connects four systems: ENS for naming and ownership, IPFS for content storage, The Graph for indexing, and the CLI for user interaction.
           </p>
 
-          <H3>The flow</H3>
+          <H3 id="the-flow">The flow</H3>
           <div className="flex flex-col gap-0">
             {[
               { title: 'ENS Registry', desc: 'Own a .eth domain on Sepolia. The ENS resolver stores text records: skill.cid, skill.version, skill.type, skill.description, skill.author.' },
@@ -543,14 +602,14 @@ Enter 1 or 2: 1
             ))}
           </div>
 
-          <H3>Tech stack</H3>
+          <H3 id="tech-stack">Tech stack</H3>
           <div className="flex flex-wrap gap-2">
             {['Node.js 20+', 'TypeScript 5.x', 'Commander.js', 'viem 2.x', 'WalletConnect', 'Lighthouse Web3', 'The Graph', 'esbuild'].map((t) => (
               <Pill key={t}>{t}</Pill>
             ))}
           </div>
 
-          <H3>Authentication</H3>
+          <H3 id="authentication">Authentication</H3>
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
             Publishing requires a wallet that owns the ENS domain. Two paths:
           </p>
@@ -575,7 +634,7 @@ Enter 1 or 2: 1
             </div>
           </div>
 
-          <H3>Error handling</H3>
+          <H3 id="error-handling">Error handling</H3>
           <div className="rounded-[10px] overflow-hidden" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
             <Param name="No auth" desc="Run naym init to set up WalletConnect or private key." />
             <Param name="No resolver" desc="The ENS domain has no resolver set." />
