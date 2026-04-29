@@ -100,18 +100,7 @@ export default async function DomainPage({
               <span style={{ color: 'var(--fg-4)' }}>CID</span>{' '}
               <span style={{ color: 'var(--fg)' }}>{cid}</span>
             </span>
-            <span style={{ color: 'var(--line)' }}>|</span>
-            <span className="flex items-center gap-2">
-              <span style={{ color: 'var(--fg-4)' }}>Gateways</span>
-              <span className="flex items-center gap-1.5">
-                {['lighthouse', 'ipfs', 'dweb', 'w3s'].map((g) => (
-                  <span key={g} className="inline-flex items-center gap-1" style={{ color: 'var(--fg)' }}>
-                    <span style={{ color: '#6b8f5e', fontSize: '10px' }}>●</span>
-                    {g}
-                  </span>
-                ))}
-              </span>
-            </span>
+
           </div>
         )}
 
