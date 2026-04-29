@@ -96,7 +96,7 @@ export default async function DomainPage({
               <span style={{ color: 'var(--fg)' }}>Sepolia</span>
             </span>
             <span style={{ color: 'var(--line)' }}>|</span>
-            <span className="truncate" style={{ maxWidth: '360px' }}>
+            <span style={{ wordBreak: 'break-all' }}>
               <span style={{ color: 'var(--fg-4)' }}>CID</span>{' '}
               <span style={{ color: 'var(--fg)' }}>{cid}</span>
             </span>
