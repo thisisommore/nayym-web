@@ -318,7 +318,7 @@ npm link`}</Code>
           <H3 id="quickstart">Quick start - 4 commands</H3>
           <div className="flex flex-col gap-0">
             {[
-              { cmd: 'naym init', desc: 'Set up authentication (WalletConnect or private key)' },
+              { cmd: 'naym init', desc: 'Set up authentication. Use WalletConnect for production, private key only for testing with a burner wallet.' },
               { cmd: 'naym publish neko.eth --ver 1.0.0 --type group', desc: 'Publish your skills to an ENS domain' },
               { cmd: 'naym i alice.eth -y', desc: 'Install skills from any ENS domain' },
               { cmd: 'naym explore', desc: 'Browse all published skills' },
@@ -594,7 +594,7 @@ smartagent.eth 1.0.0    -
           {/* Init */}
           <H2 id="init">init</H2>
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
-            Configure authentication for publishing. Two methods: WalletConnect (recommended) or private key.
+            Configure authentication for publishing. WalletConnect is recommended for production. Private key is only for testing - use a burner wallet.
           </p>
           <Code title="Usage">naym init</Code>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
@@ -703,7 +703,7 @@ Enter 1 or 2: 1
 
           <H3 id="error-handling">Error handling</H3>
           <div className="rounded-[10px] overflow-hidden" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
-            <Param name="No auth" desc="Run naym init to set up WalletConnect or private key." />
+            <Param name="No auth" desc="Run naym init to set up WalletConnect (recommended) or private key for testing with a burner wallet only." />
             <Param name="No resolver" desc="The ENS domain has no resolver set." />
             <Param name="No skill.cid" desc="The domain has no skill.cid text record." />
             <Param name="Invalid semver" desc="Expected format: major.minor.patch" />
