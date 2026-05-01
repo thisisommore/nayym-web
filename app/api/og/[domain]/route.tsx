@@ -5,7 +5,7 @@ export async function GET(
   { params }: { params: Promise<{ domain: string }> }
 ) {
   const { domain } = await params;
-  const name = domain.replace(/\.eth$/, "");
+  const name = domain.includes(".") ? domain : `${domain}.eth`;
 
   return new ImageResponse(
     (
@@ -17,7 +17,7 @@ export async function GET(
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0F1012",
+          background: "#FAFAFA",
           position: "relative",
         }}
       >
@@ -31,7 +31,7 @@ export async function GET(
             width: 700,
             height: 500,
             background:
-              "radial-gradient(ellipse at center, rgba(155,192,138,0.12) 0%, transparent 65%)",
+              "radial-gradient(ellipse at center, rgba(155,192,138,0.14) 0%, transparent 65%)",
           }}
         />
 
@@ -41,7 +41,7 @@ export async function GET(
             position: "absolute",
             inset: 0,
             backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)",
+              "linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px)",
             backgroundSize: "60px 60px",
           }}
         />
@@ -73,14 +73,14 @@ export async function GET(
                 height: 10,
                 borderRadius: "50%",
                 background: "linear-gradient(135deg, #8ba57d 0%, #6b8f5e 100%)",
-                boxShadow: "0 0 16px rgba(139, 165, 125, 0.45)",
+                boxShadow: "0 0 16px rgba(139, 165, 125, 0.35)",
               }}
             />
             <span
               style={{
                 fontFamily: "monospace",
                 fontSize: 11,
-                color: "#7A7A77",
+                color: "#9A9A97",
                 textTransform: "uppercase",
                 letterSpacing: "0.14em",
               }}
@@ -94,7 +94,7 @@ export async function GET(
             style={{
               fontFamily: "monospace",
               fontSize: 11,
-              color: "#56565A",
+              color: "#B4B4B1",
               textTransform: "uppercase",
               letterSpacing: "0.14em",
             }}
@@ -122,8 +122,8 @@ export async function GET(
               fontSize: 120,
               lineHeight: 1,
               letterSpacing: "-0.03em",
-              color: "#F2F2F0",
-              textShadow: "0 0 80px rgba(155,192,138,0.15)",
+              color: "#0E0E0D",
+              textShadow: "0 0 60px rgba(155,192,138,0.10)",
             }}
           >
             {name}
@@ -134,9 +134,9 @@ export async function GET(
             style={{
               width: 80,
               height: 2,
-              background: "linear-gradient(90deg, transparent, #9bc08a, transparent)",
+              background: "linear-gradient(90deg, transparent, #6b8f5e, transparent)",
               marginTop: 28,
-              opacity: 0.6,
+              opacity: 0.5,
             }}
           />
 
@@ -145,7 +145,7 @@ export async function GET(
             style={{
               marginTop: 24,
               fontSize: 20,
-              color: "#8E8E8A",
+              color: "#7A7A77",
               fontWeight: 300,
               letterSpacing: "0.01em",
               textAlign: "center",
@@ -172,7 +172,7 @@ export async function GET(
             style={{
               fontFamily: "monospace",
               fontSize: 10,
-              color: "#56565A",
+              color: "#B4B4B1",
               letterSpacing: "0.1em",
             }}
           >
