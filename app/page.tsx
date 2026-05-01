@@ -150,15 +150,26 @@ export default function LandingPage() {
               style={{ borderBottom: '1px solid var(--line)' }}
             >
               <span className="caps">Get Started</span>
-              <span className="inline-flex items-center gap-2" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--fg-2)' }}>
-                <span className="relative w-1.5 h-1.5 rounded-full" style={{ background: 'var(--fg)' }}>
-                  <span
-                    className="absolute inset-[-3px] rounded-full border"
-                    style={{ borderColor: 'var(--fg)', opacity: 0.3, animation: 'pulse 2s ease-out infinite' }}
-                  />
+              <div className="flex items-center gap-4">
+                <a
+                  href="/docs"
+                  className="no-underline transition-colors"
+                  style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--fg-3)' }}
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = 'var(--fg)'; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = 'var(--fg-3)'; }}
+                >
+                  Docs →
+                </a>
+                <span className="inline-flex items-center gap-2" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--fg-2)' }}>
+                  <span className="relative w-1.5 h-1.5 rounded-full" style={{ background: 'var(--fg)' }}>
+                    <span
+                      className="absolute inset-[-3px] rounded-full border"
+                      style={{ borderColor: 'var(--fg)', opacity: 0.3, animation: 'pulse 2s ease-out infinite' }}
+                    />
+                  </span>
+                  Sepolia online
                 </span>
-                Sepolia online
-              </span>
+              </div>
             </div>
           </Fader>
 
