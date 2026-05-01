@@ -150,17 +150,7 @@ export default function LandingPage() {
               style={{ borderBottom: '1px solid var(--line)' }}
             >
               <span className="caps">Get Started</span>
-              <div className="flex items-center gap-4">
-                <a
-                  href="/docs"
-                  className="no-underline transition-colors"
-                  style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--fg-3)' }}
-                  onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = 'var(--fg)'; }}
-                  onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.color = 'var(--fg-3)'; }}
-                >
-                  Docs →
-                </a>
-                <span className="inline-flex items-center gap-2" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--fg-2)' }}>
+              <span className="inline-flex items-center gap-2" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--fg-2)' }}>
                   <span className="relative w-1.5 h-1.5 rounded-full" style={{ background: 'var(--fg)' }}>
                     <span
                       className="absolute inset-[-3px] rounded-full border"
@@ -212,9 +202,7 @@ export default function LandingPage() {
               </a>
 
               <a
-                href="https://gitlab.com/cc123max/nayym"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/docs"
                 className="inline-flex items-center justify-center gap-2.5 w-full py-3.5 rounded-[10px] border text-[15px] font-medium tracking-tight no-underline transition-all hover:-translate-y-0.5"
                 style={{
                   borderColor: 'var(--line)',
@@ -223,11 +211,10 @@ export default function LandingPage() {
                 }}
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
                 </svg>
-                Download CLI
+                Getting Started
               </a>
             </div>
           </Fader>
