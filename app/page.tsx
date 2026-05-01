@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { ThemeToggle } from './components/ThemeToggle';
 import { TerminalDemo } from './components/TerminalDemo';
 import { Marquee } from './components/Marquee';
@@ -184,7 +185,7 @@ export default function LandingPage() {
 
           <Fader delay={0.4}>
             <div className="flex flex-col gap-3">
-              <a
+              <Link
                 href="/explore"
                 className="inline-flex items-center justify-center gap-2.5 w-full py-3.5 rounded-[10px] border text-[15px] font-medium tracking-tight no-underline transition-all hover:-translate-y-0.5"
                 style={{
@@ -198,9 +199,9 @@ export default function LandingPage() {
                   <path d="m21 21-4.35-4.35" />
                 </svg>
                 Explore Skills
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href="/docs"
                 className="inline-flex items-center justify-center gap-2.5 w-full py-3.5 rounded-[10px] border text-[15px] font-medium tracking-tight no-underline transition-all hover:-translate-y-0.5"
                 style={{
@@ -214,7 +215,7 @@ export default function LandingPage() {
                   <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
                 </svg>
                 Get Started
-              </a>
+              </Link>
             </div>
           </Fader>
 

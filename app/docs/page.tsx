@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { ThemeToggle } from '../components/ThemeToggle';
 
 interface TocItem {
@@ -232,13 +233,13 @@ export default function DocsPage() {
         {/* Sidebar */}
         <aside className="hidden lg:block w-[220px] shrink-0">
           <div className="sticky top-10 flex flex-col" style={{ height: 'calc(100vh - 80px)' }}>
-            <a
+            <Link
               href="/"
               className="inline-flex items-center no-underline transition-colors mb-8"
               style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg-3)' }}
             >
               nayym
-            </a>
+            </Link>
             <nav className="flex flex-col gap-0.5 flex-1 overflow-auto">
               {TOC.map((item) => {
                 const isActive = active === item.id;
@@ -281,9 +282,9 @@ export default function DocsPage() {
               className="mb-4 flex items-center gap-2"
               style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg-4)', letterSpacing: '0.04em' }}
             >
-              <a href="/" className="no-underline transition-colors hover:text-[var(--fg)]" style={{ color: 'var(--fg-4)' }}>
+              <Link href="/" className="no-underline transition-colors hover:text-[var(--fg)]" style={{ color: 'var(--fg-4)' }}>
                 nayym
-              </a>
+              </Link>
               <span>/</span>
               <span>docs</span>
             </div>

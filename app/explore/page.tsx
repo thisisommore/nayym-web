@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { fetchDomainsWithMetadata } from '../lib/actions';
 import { ExploreList } from '../components/ExploreList';
 import { ThemeToggle } from '../components/ThemeToggle';
@@ -15,9 +16,9 @@ export default async function ExplorePage() {
             className="mb-4 flex items-center gap-2"
             style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg-4)', letterSpacing: '0.04em' }}
           >
-            <a href="/" className="no-underline transition-colors hover:text-[var(--fg)]" style={{ color: 'var(--fg-4)' }}>
+            <Link href="/" className="no-underline transition-colors hover:text-[var(--fg)]" style={{ color: 'var(--fg-4)' }}>
               nayym
-            </a>
+            </Link>
             <span>/</span>
             <span>explore</span>
           </div>

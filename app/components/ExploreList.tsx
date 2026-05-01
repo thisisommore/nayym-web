@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo, useCallback } from 'react';
+import Link from 'next/link';
 import { fetchDomainsWithMetadata } from '../lib/actions';
 import type { DomainWithMetadata } from '../lib/actions';
 
@@ -184,7 +185,7 @@ export function ExploreList({ initialDomains }: ExploreListProps) {
             const [c1, c2] = pal(s.domain);
             const slug = s.domain.replace(/\.eth$/, '');
             return (
-              <a
+              <Link
                 key={s.domain}
                 href={`/${slug}`}
                 className="block md:grid items-center px-5 py-3.5 no-underline transition-colors"
@@ -269,7 +270,7 @@ export function ExploreList({ initialDomains }: ExploreListProps) {
                     {s.metadata.description || '-'}
                   </span>
                 </div>
-              </a>
+              </Link>
             );
           })
         )}

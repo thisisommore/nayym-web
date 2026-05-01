@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { getSkillMetadata, type SkillMetadata } from '../lib/ens';
 import { downloadAndParseTar, buildTree, type TreeNode } from '../lib/ipfs';
 import { InstallBlock } from './InstallBlock';
@@ -94,7 +95,7 @@ export default async function DomainPage({
     <div className="min-h-screen flex flex-col" style={{ background: 'var(--bg)' }}>
       <main className="flex-1 max-w-5xl w-full mx-auto px-6 py-10" style={{ paddingBottom: '60px' }}>
         {/* Back link */}
-        <a
+        <Link
           href="/explore"
           className="inline-flex items-center gap-2 no-underline transition-colors mb-6"
           style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg-3)' }}
@@ -104,7 +105,7 @@ export default async function DomainPage({
             <path d="M12 19l-7-7 7-7" />
           </svg>
           back to all skills
-        </a>
+        </Link>
 
         {/* Metadata strip */}
         {hasData && (
