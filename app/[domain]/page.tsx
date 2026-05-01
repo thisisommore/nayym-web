@@ -20,7 +20,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { domain } = await params;
   const ensDomain = normalizeDomain(domain);
-  let title = `${ensDomain} skill`;
+  let title = `${ensDomain} — Nayym`;
   let description = `Browse skills published on ${ensDomain}`;
 
   try {
@@ -32,7 +32,32 @@ export async function generateMetadata({
     // ignore
   }
 
-  return { title, description };
+  return {
+    title,
+    description,
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      url: `https://nayym.xyz/${ensDomain}`,
+      siteName: "Nayym",
+      title,
+      description,
+      images: [
+        {
+          url: `https://nayym.xyz/api/og/${ensDomain}`,
+          width: 1200,
+          height: 630,
+          alt: `${ensDomain} on Nayym`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [`https://nayym.xyz/api/og/${ensDomain}`],
+    },
+  };
 }
 
 export default async function DomainPage({
