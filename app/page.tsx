@@ -151,15 +151,14 @@ export default function LandingPage() {
             >
               <span className="caps">Get Started</span>
               <span className="inline-flex items-center gap-2" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--fg-2)' }}>
-                  <span className="relative w-1.5 h-1.5 rounded-full" style={{ background: 'var(--fg)' }}>
-                    <span
-                      className="absolute inset-[-3px] rounded-full border"
-                      style={{ borderColor: 'var(--fg)', opacity: 0.3, animation: 'pulse 2s ease-out infinite' }}
-                    />
-                  </span>
-                  Sepolia online
+                <span className="relative w-1.5 h-1.5 rounded-full" style={{ background: 'var(--fg)' }}>
+                  <span
+                    className="absolute inset-[-3px] rounded-full border"
+                    style={{ borderColor: 'var(--fg)', opacity: 0.3, animation: 'pulse 2s ease-out infinite' }}
+                  />
                 </span>
-              </div>
+                Sepolia online
+              </span>
             </div>
           </Fader>
 
