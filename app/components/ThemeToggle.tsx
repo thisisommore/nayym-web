@@ -10,7 +10,7 @@ export function ThemeToggle() {
 
   useEffect(() => {
     setMounted(true);
-    const saved = localStorage.getItem('naym-theme') as Theme | null;
+    const saved = localStorage.getItem('nayym-theme') as Theme | null;
     if (saved) setTheme(saved);
   }, []);
 
@@ -30,7 +30,7 @@ export function ThemeToggle() {
 
   const change = (v: Theme) => {
     setTheme(v);
-    localStorage.setItem('naym-theme', v);
+    localStorage.setItem('nayym-theme', v);
   };
 
   if (!mounted) {

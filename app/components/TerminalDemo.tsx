@@ -9,7 +9,7 @@ interface Line {
 
 const SCENES: Line[][] = [
   [
-    { type: 'input', text: 'naym i alice.eth -y' },
+    { type: 'input', text: 'nayym i alice.eth -y' },
     { type: 'output', text: '  ▓ Resolving ENS records...' },
     { type: 'output', text: '  ✓ Records resolved' },
     { type: 'output', text: '' },
@@ -26,7 +26,7 @@ const SCENES: Line[][] = [
     { type: 'output', text: '  ✓ Skill installed to ~/.agents/skills/' },
   ],
   [
-    { type: 'input', text: 'naym publish neko.eth --ver 1.0.0 --type single' },
+    { type: 'input', text: 'nayym publish neko.eth --ver 1.0.0 --type single' },
     { type: 'output', text: '  ▓ Uploading to Lighthouse (single)...' },
     { type: 'output', text: '  ✓ Archive uploaded' },
     { type: 'output', text: '  ✓ CID: bafybeieuqn62eodxhova3gucfhuzckxl4q65jmtr5g3qw7xegivktpvuhm' },
@@ -39,7 +39,7 @@ const SCENES: Line[][] = [
     { type: 'output', text: '  ✨ Published to neko.eth' },
   ],
   [
-    { type: 'input', text: 'naym resolve neko.eth' },
+    { type: 'input', text: 'nayym resolve neko.eth' },
     { type: 'output', text: '  ▓ Resolving ENS records...' },
     { type: 'output', text: '  ✓ Records resolved' },
     { type: 'output', text: '' },
@@ -50,7 +50,7 @@ const SCENES: Line[][] = [
     { type: 'output', text: '  Description AI coding assistant' },
     { type: 'output', text: '  CID         bafybeie...vktpvuhm' },
     { type: 'output', text: '' },
-    { type: 'output', text: '  Web         https://naymm.xyz/neko' },
+    { type: 'output', text: '  Web         https://nayym.xyz/neko' },
   ],
 ];
 
@@ -158,7 +158,7 @@ export function TerminalDemo() {
         <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#ffca28' }} />
         <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#66bb6a' }} />
         <span className="ml-2 text-[10px]" style={{ color: 'var(--fg-3)' }}>
-          naym — zsh
+          nayym — zsh
         </span>
       </div>
 

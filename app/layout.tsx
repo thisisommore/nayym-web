@@ -19,7 +19,7 @@ export default function RootLayout({
             __html: `
               (function() {
                 try {
-                  var theme = localStorage.getItem('naym-theme');
+                  var theme = localStorage.getItem('nayym-theme');
                   if (theme === 'dark') {
                     document.documentElement.setAttribute('data-theme', 'dark');
                   } else if (theme === 'light') {

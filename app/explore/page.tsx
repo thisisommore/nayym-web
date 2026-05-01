@@ -16,7 +16,7 @@ export default async function ExplorePage() {
             style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg-4)', letterSpacing: '0.04em' }}
           >
             <a href="/" className="no-underline transition-colors hover:text-[var(--fg)]" style={{ color: 'var(--fg-4)' }}>
-              naym
+              nayym
             </a>
             <span>/</span>
             <span>explore</span>

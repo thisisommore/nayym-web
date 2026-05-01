@@ -57,7 +57,7 @@ export default function LandingPage() {
                 className="text-[22px] tracking-tight"
                 style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic' }}
               >
-                naym
+                nayym
               </span>
               <span
                 className="ml-1 px-1.5 py-0.5 rounded text-[10px] uppercase tracking-wider"
@@ -136,7 +136,7 @@ export default function LandingPage() {
               className="flex justify-between items-end mt-12 lg:mt-0"
               style={{ fontSize: '11px', color: 'var(--fg-3)', fontFamily: 'var(--font-mono)' }}
             >
-              <span>naym.eth</span>
+              <span>nayym.eth</span>
               <ThemeToggle />
             </div>
           </Fader>
@@ -201,7 +201,7 @@ export default function LandingPage() {
               </a>
 
               <a
-                href="https://gitlab.com/cc123max/naym"
+                href="https://gitlab.com/cc123max/nayym"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2.5 w-full py-3.5 rounded-[10px] border text-[15px] font-medium tracking-tight no-underline transition-all hover:-translate-y-0.5"

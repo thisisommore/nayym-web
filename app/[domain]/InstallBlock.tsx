@@ -3,7 +3,7 @@
 import { useState } from 'react';
 
 export function InstallBlock({ domain }: { domain: string }) {
-  const cmd = `naym install ${domain}`;
+  const cmd = `nayym install ${domain}`;
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {

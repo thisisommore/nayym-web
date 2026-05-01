@@ -237,7 +237,7 @@ export default function DocsPage() {
               className="inline-flex items-center no-underline transition-colors mb-8"
               style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg-3)' }}
             >
-              naym
+              nayym
             </a>
             <nav className="flex flex-col gap-0.5 flex-1 overflow-auto">
               {TOC.map((item) => {
@@ -282,7 +282,7 @@ export default function DocsPage() {
               style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg-4)', letterSpacing: '0.04em' }}
             >
               <a href="/" className="no-underline transition-colors hover:text-[var(--fg)]" style={{ color: 'var(--fg-4)' }}>
-                naym
+                nayym
               </a>
               <span>/</span>
               <span>docs</span>
@@ -308,20 +308,20 @@ export default function DocsPage() {
           {/* ==================== GETTING STARTED ==================== */}
           <H2 id="getting-started">Getting Started</H2>
           <p style={{ color: 'var(--fg-2)', fontSize: '15px', lineHeight: 1.65, maxWidth: '68ch' }}>
-            naym is a command-line tool that lets you publish AI agent skills to an ENS domain, discover skills others have published, and install them locally. Skills are stored on IPFS and indexed through ENS text records.
+            nayym is a command-line tool that lets you publish AI agent skills to an ENS domain, discover skills others have published, and install them locally. Skills are stored on IPFS and indexed through ENS text records.
           </p>
 
           <H3 id="install-cli">Install the CLI</H3>
-          <Code title="bash">{`npm install -g naym
+          <Code title="bash">{`npm install -g nayym
 npm link`}</Code>
 
           <H3 id="quickstart">Quick start - 4 commands</H3>
           <div className="flex flex-col gap-0">
             {[
-              { cmd: 'naym init', desc: 'Set up authentication. Use WalletConnect for production, private key only for testing with a burner wallet.' },
-              { cmd: 'naym publish neko.eth --ver 1.0.0 --type group', desc: 'Publish your skills to an ENS domain' },
-              { cmd: 'naym i alice.eth -y', desc: 'Install skills from any ENS domain' },
-              { cmd: 'naym explore', desc: 'Browse all published skills' },
+              { cmd: 'nayym init', desc: 'Set up authentication. Use WalletConnect for production, private key only for testing with a burner wallet.' },
+              { cmd: 'nayym publish neko.eth --ver 1.0.0 --type group', desc: 'Publish your skills to an ENS domain' },
+              { cmd: 'nayym i alice.eth -y', desc: 'Install skills from any ENS domain' },
+              { cmd: 'nayym explore', desc: 'Browse all published skills' },
             ].map((s, i, arr) => (
               <div key={i} className="flex gap-4 py-4" style={{ borderBottom: i < arr.length - 1 ? '1px solid var(--line-2)' : 'none' }}>
                 <span
@@ -340,7 +340,7 @@ npm link`}</Code>
 
           <H3 id="configuration">Configuration</H3>
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
-            naym stores authentication config in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.naym/config.json</code> with 600 permissions. RPC, IPFS upload, and WalletConnect are all bundled - no extra setup needed.
+            nayym stores authentication config in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.nayym/config.json</code> with 600 permissions. RPC, IPFS upload, and WalletConnect are all bundled - no extra setup needed.
           </p>
 
           {/* ==================== WHAT IS SKILLS ==================== */}
@@ -416,7 +416,7 @@ Explain what each hunk is doing and recommend a resolution.`}</Code>
           <div className="flex flex-col gap-0">
             {[
               { title: 'Write', desc: 'Create a skill folder with SKILL.md and any supporting files.' },
-              { title: 'Publish', desc: 'naym packages it as a tar archive, uploads to IPFS, and writes the CID to your ENS domain as a text record.' },
+              { title: 'Publish', desc: 'nayym packages it as a tar archive, uploads to IPFS, and writes the CID to your ENS domain as a text record.' },
               { title: 'Index', desc: 'The Graph indexes all ENS domains with skill.cid text records. The web UI queries this index.' },
               { title: 'Install', desc: 'Anyone can resolve your ENS domain, download the archive from IPFS, and extract it to their local skills directory.' },
             ].map((s, i, arr) => (
@@ -460,7 +460,7 @@ Explain what each hunk is doing and recommend a resolution.`}</Code>
                 <div className="flex items-center gap-2 mb-1">
                   <span className="w-2 h-2 rounded-full" style={{ background: c.color }} />
                   <code style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', color: 'var(--fg)', fontWeight: 500 }}>
-                    naym {c.cmd}
+                    nayym {c.cmd}
                   </code>
                 </div>
                 <p className="m-0" style={{ fontSize: '13px', color: 'var(--fg-3)', lineHeight: 1.5 }}>
@@ -475,7 +475,7 @@ Explain what each hunk is doing and recommend a resolution.`}</Code>
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
             Publish skills to an ENS domain. Uploads a tar archive to IPFS via Lighthouse and writes the CID to ENS text records. Requires authentication.
           </p>
-          <Code title="Usage">naym publish [domain] [options]</Code>
+          <Code title="Usage">nayym publish [domain] [options]</Code>
           <div className="rounded-[10px] overflow-hidden" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
             <Param name="domain" desc="ENS domain (e.g. neko.eth). Optional - omit to pick interactively from your domains." />
             <Param name="--ver &lt;version&gt;" desc="Required. Semver version." required />
@@ -486,7 +486,7 @@ Explain what each hunk is doing and recommend a resolution.`}</Code>
             <Param name="--rpc &lt;url&gt;" desc="Ethereum RPC URL." />
           </div>
           <H3>Example - group</H3>
-          <Code title="bash">{`$ naym publish neko.eth --ver 1.0.0 --type group
+          <Code title="bash">{`$ nayym publish neko.eth --ver 1.0.0 --type group
 ▓ Fetching your ENS domains...
 ✓ 2 domains found
 
@@ -505,7 +505,7 @@ Enter number: 2
 ✓ skill.type    → group
 ✨ Published to neko.eth`}</Code>
           <H3>Example - single</H3>
-          <Code title="bash">{`$ naym publish smartagent.eth --ver 2.0.0 --type single \\
+          <Code title="bash">{`$ nayym publish smartagent.eth --ver 2.0.0 --type single \\
     --path ~/.agents/skills/git-helper`}</Code>
 
           {/* Resolve */}
@@ -513,11 +513,11 @@ Enter number: 2
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
             Read skill metadata from an ENS domain. Dry run - no files downloaded.
           </p>
-          <Code title="Usage">naym resolve &lt;domain&gt; [options]</Code>
+          <Code title="Usage">nayym resolve &lt;domain&gt; [options]</Code>
           <div className="rounded-[10px] overflow-hidden" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
             <Param name="--rpc &lt;url&gt;" desc="Ethereum RPC URL." />
           </div>
-          <Code title="bash">{`$ naym resolve neko.eth
+          <Code title="bash">{`$ nayym resolve neko.eth
 ▓ Resolving ENS records...
 ✓ Records resolved
 
@@ -528,21 +528,21 @@ Author      neko
 Description Test skill publish
 CID         bafybeiczxrr...df7ws2ma
 
-Web         https://naymm.xyz/neko`}</Code>
+Web         https://nayym.xyz/neko`}</Code>
 
           {/* Install */}
           <H2 id="install">install</H2>
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
-            Install skills from an ENS domain to <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.agents/skills/</code>. Alias: <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>naym i</code>.
+            Install skills from an ENS domain to <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.agents/skills/</code>. Alias: <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>nayym i</code>.
           </p>
-          <Code title="Usage">{`naym install <domain> [options]
-naym i <domain> [options]`}</Code>
+          <Code title="Usage">{`nayym install <domain> [options]
+nayym i <domain> [options]`}</Code>
           <div className="rounded-[10px] overflow-hidden" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
             <Param name="-y, --yes" desc="Auto-confirm without prompts. Conflicts still prompt." />
             <Param name="--rpc &lt;url&gt;" desc="Ethereum RPC URL." />
           </div>
           <H3>Example - clean install</H3>
-          <Code title="bash">{`$ naym i neko.eth -y
+          <Code title="bash">{`$ nayym i neko.eth -y
 ▓ Resolving ENS records...
 ✓ Records resolved
 
@@ -557,7 +557,7 @@ CID         bafybeiczxrr...df7ws2ma
 ✓ 24 files extracted
 ✓ Skill installed to ~/.agents/skills/`}</Code>
           <H3>Example - with conflicts</H3>
-          <Code title="bash">{`$ naym i neko.eth
+          <Code title="bash">{`$ nayym i neko.eth
 ...
 ⚠ Conflicts detected:
   git-helper  (exists)
@@ -576,11 +576,11 @@ Enter numbers to override (comma-separated), or "all": 1
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
             List all published skills indexed by The Graph.
           </p>
-          <Code title="Usage">naym explore [options]</Code>
+          <Code title="Usage">nayym explore [options]</Code>
           <div className="rounded-[10px] overflow-hidden" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
             <Param name="--rpc &lt;url&gt;" desc="Ethereum RPC URL." />
           </div>
-          <Code title="bash">{`$ naym explore
+          <Code title="bash">{`$ nayym explore
 ▓ Fetching from The Graph...
 ✓ Skills indexed
 
@@ -596,7 +596,7 @@ smartagent.eth 1.0.0    -
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
             Configure authentication for publishing. WalletConnect is recommended for production. Private key is only for testing - use a burner wallet.
           </p>
-          <Code title="Usage">naym init</Code>
+          <Code title="Usage">nayym init</Code>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
             <div className="p-4 rounded-[10px]" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
               <span className="text-[12px] font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>WalletConnect</span>
@@ -614,13 +614,13 @@ smartagent.eth 1.0.0    -
                 <span className="text-[12px] font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-mono)', color: '#d4a03a' }}>Private Key</span>
               </div>
               <p className="m-0" style={{ fontSize: '13px', color: 'var(--fg-3)', lineHeight: 1.55 }}>
-                Only for testing. Use a burner wallet - key is stored in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>~/.naym/config.json</code> with 600 permissions.
+                Only for testing. Use a burner wallet - key is stored in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>~/.nayym/config.json</code> with 600 permissions.
               </p>
             </div>
           </div>
-          <Code title="bash">{`$ naym init
+          <Code title="bash">{`$ nayym init
 
-naym authentication setup
+nayym authentication setup
 ─────────────────────────
 
 Choose how you want to sign transactions:
@@ -635,7 +635,7 @@ Enter 1 or 2: 1
           {/* ==================== SYSTEM ARCHITECTURE ==================== */}
           <H2 id="architecture">System Architecture</H2>
           <p style={{ color: 'var(--fg-2)', fontSize: '15px', lineHeight: 1.65, maxWidth: '68ch' }}>
-            naym connects four systems: ENS for naming and ownership, IPFS for content storage, The Graph for indexing, and the CLI for user interaction.
+            nayym connects four systems: ENS for naming and ownership, IPFS for content storage, The Graph for indexing, and the CLI for user interaction.
           </p>
 
           <H3 id="the-flow">The flow</H3>
@@ -696,7 +696,7 @@ Enter 1 or 2: 1
                 Only for testing. Use a burner wallet.
               </p>
               <ol className="m-0 pl-4 flex flex-col gap-1" style={{ fontSize: '13px', color: 'var(--fg-3)', lineHeight: 1.6 }}>
-                <li>Key stored in ~/.naym/config.json</li>
+                <li>Key stored in ~/.nayym/config.json</li>
                 <li>viem privateKeyToAccount derives account</li>
                 <li>createWalletClient signs locally</li>
                 <li>Each setText sent via RPC</li>
@@ -706,7 +706,7 @@ Enter 1 or 2: 1
 
           <H3 id="error-handling">Error handling</H3>
           <div className="rounded-[10px] overflow-hidden" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
-            <Param name="No auth" desc="Run naym init to set up WalletConnect (recommended) or private key for testing with a burner wallet only." />
+            <Param name="No auth" desc="Run nayym init to set up WalletConnect (recommended) or private key for testing with a burner wallet only." />
             <Param name="No resolver" desc="The ENS domain has no resolver set." />
             <Param name="No skill.cid" desc="The domain has no skill.cid text record." />
             <Param name="Invalid semver" desc="Expected format: major.minor.patch" />
@@ -716,7 +716,7 @@ Enter 1 or 2: 1
 
           <div className="mt-16 pt-8 text-center" style={{ borderTop: '1px solid var(--line)' }}>
             <p style={{ fontSize: '12.5px', color: 'var(--fg-4)', fontFamily: 'var(--font-mono)' }}>
-              naym CLI · Sepolia testnet · ENS Skill Store
+              nayym CLI · Sepolia testnet · ENS Skill Store
             </p>
           </div>
         </main>
