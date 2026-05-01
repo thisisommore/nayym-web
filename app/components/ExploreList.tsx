@@ -221,7 +221,7 @@ export function ExploreList({ initialDomains }: ExploreListProps) {
                   style={{ color: 'var(--fg-3)' }}
                   title={s.metadata.description || ''}
                 >
-                  {s.metadata.description || '—'}
+                  {s.metadata.description || '-'}
                 </div>
 
                 {/* Type - hidden on mobile */}
@@ -245,7 +245,7 @@ export function ExploreList({ initialDomains }: ExploreListProps) {
                   className="hidden md:block text-right text-[12px]"
                   style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}
                 >
-                  v{s.metadata.version || '—'}
+                  v{s.metadata.version || '-'}
                 </div>
 
                 {/* Mobile meta row */}
@@ -263,10 +263,10 @@ export function ExploreList({ initialDomains }: ExploreListProps) {
                     {s.metadata.type || 'unknown'}
                   </span>
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--fg-4)' }}>
-                    v{s.metadata.version || '—'}
+                    v{s.metadata.version || '-'}
                   </span>
                   <span className="truncate text-[12px]" style={{ color: 'var(--fg-3)' }}>
-                    {s.metadata.description || '—'}
+                    {s.metadata.description || '-'}
                   </span>
                 </div>
               </a>

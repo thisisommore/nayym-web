@@ -251,7 +251,7 @@ export function DetailTabs({ tree, cid, metadata }: DetailTabsProps) {
                         </pre>
                       ) : (
                         <p style={{ color: 'var(--fg-3)', fontSize: '13px' }}>
-                          Binary file — content not available for preview.
+                          Binary file - content not available for preview.
                         </p>
                       )}
                     </div>
@@ -274,11 +274,11 @@ export function DetailTabs({ tree, cid, metadata }: DetailTabsProps) {
             style={{ gridTemplateColumns: '130px 1fr', fontFamily: 'var(--font-mono)' }}
           >
             {[
-              { k: 'skill.cid', v: metadata.cid || '—' },
-              { k: 'skill.version', v: metadata.version || '—' },
-              { k: 'skill.type', v: metadata.type || '—' },
-              { k: 'skill.author', v: metadata.author || '—' },
-              { k: 'skill.description', v: metadata.description || '—', muted: true },
+              { k: 'skill.cid', v: metadata.cid || '-' },
+              { k: 'skill.version', v: metadata.version || '-' },
+              { k: 'skill.type', v: metadata.type || '-' },
+              { k: 'skill.author', v: metadata.author || '-' },
+              { k: 'skill.description', v: metadata.description || '-', muted: true },
             ].map(({ k, v, muted }) => (
               <div key={k} className="contents">
                 <dt className="text-[11px] uppercase tracking-wider" style={{ color: 'var(--fg-4)' }}>

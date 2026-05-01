@@ -158,7 +158,7 @@ export function TerminalDemo() {
         <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#ffca28' }} />
         <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#66bb6a' }} />
         <span className="ml-2 text-[10px]" style={{ color: 'var(--fg-3)' }}>
-          nayym — zsh
+          nayym - zsh
         </span>
       </div>
 
