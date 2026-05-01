@@ -46,63 +46,6 @@ export async function GET(
           }}
         />
 
-        {/* Top bar */}
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            padding: "48px 60px",
-          }}
-        >
-          {/* Top left status */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 10,
-            }}
-          >
-            <div
-              style={{
-                width: 10,
-                height: 10,
-                borderRadius: "50%",
-                background: "linear-gradient(135deg, #8ba57d 0%, #6b8f5e 100%)",
-                boxShadow: "0 0 16px rgba(139, 165, 125, 0.35)",
-              }}
-            />
-            <span
-              style={{
-                fontFamily: "monospace",
-                fontSize: 11,
-                color: "#9A9A97",
-                textTransform: "uppercase",
-                letterSpacing: "0.14em",
-              }}
-            >
-              ENS Skill Store
-            </span>
-          </div>
-
-          {/* Top right */}
-          <span
-            style={{
-              fontFamily: "monospace",
-              fontSize: 11,
-              color: "#B4B4B1",
-              textTransform: "uppercase",
-              letterSpacing: "0.14em",
-            }}
-          >
-            nayym.xyz
-          </span>
-        </div>
-
         {/* Center content */}
         <div
           style={{
@@ -153,30 +96,6 @@ export async function GET(
             }}
           >
             A skill store for the open web
-          </span>
-        </div>
-
-        {/* Bottom URL */}
-        <div
-          style={{
-            position: "absolute",
-            bottom: 0,
-            left: 0,
-            right: 0,
-            display: "flex",
-            justifyContent: "center",
-            padding: "28px 60px",
-          }}
-        >
-          <span
-            style={{
-              fontFamily: "monospace",
-              fontSize: 10,
-              color: "#B4B4B1",
-              letterSpacing: "0.1em",
-            }}
-          >
-            nayym.xyz / {name}
           </span>
         </div>
       </div>
