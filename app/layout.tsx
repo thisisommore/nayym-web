@@ -25,7 +25,7 @@ export const metadata: Metadata = {
       "Browse, publish, and install skills on ENS domains. The decentralized store for AI skills, files, and content.",
     images: [
       {
-        url: "/og-image.svg",
+        url: "/nayym-og.png",
         width: 1200,
         height: 630,
         alt: "Nayym - ENS Skill Store",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     title: "Nayym - ENS Skill Store",
     description:
       "Browse, publish, and install skills on ENS domains. The decentralized store for AI skills, files, and content.",
-    images: ["/og-image.svg"],
+    images: ["/nayym-og.png"],
     creator: "@nayym",
   },
   icons: {
