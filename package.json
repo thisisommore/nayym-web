@@ -12,7 +12,6 @@
     "adm-zip": "^0.5.17",
     "graphql": "^16.13.2",
     "graphql-request": "^7.4.0",
-    "html-to-image": "^1.11.13",
     "next": "16.2.4",
     "react": "19.2.4",
     "react-dom": "19.2.4",
