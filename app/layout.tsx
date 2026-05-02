@@ -41,8 +41,8 @@ export const metadata: Metadata = {
     creator: "@nayym",
   },
   icons: {
-    icon: "/favicon.ico",
-    apple: "/favicon.ico",
+    icon: "/favicon.svg",
+    apple: "/favicon.svg",
   },
 };
 
