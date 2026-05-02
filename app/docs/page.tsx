@@ -31,7 +31,7 @@ const TOC: TocItem[] = [
   { id: 'architecture', label: 'System Architecture', level: 1 },
   { id: 'the-flow', label: 'The flow', level: 2 },
   { id: 'tech-stack', label: 'Tech stack', level: 2 },
-  { id: 'tracking', label: 'Install Tracking', level: 2 },
+  { id: 'recording', label: 'Install Recording', level: 2 },
   { id: 'authentication', label: 'Authentication', level: 2 },
   { id: 'error-handling', label: 'Error handling', level: 2 },
 ];
@@ -372,14 +372,14 @@ Suggest concise, conventional commit messages based on the diff.
 Explain what each hunk is doing and recommend a resolution.`}</Code>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
             <div className="p-4 rounded-[10px]" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
-              <span className="text-[12px] font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>Frontmatter</span>
+              <span className="text-[12px] font-semibold uppercase recording-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>Frontmatter</span>
               <p className="m-0 mt-2" style={{ fontSize: '13px', color: 'var(--fg-3)', lineHeight: 1.55 }}>
                 <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>name</code> - identifier used by the system<br />
                 <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>description</code> - trigger text for when to load the skill
               </p>
             </div>
             <div className="p-4 rounded-[10px]" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
-              <span className="text-[12px] font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>Body</span>
+              <span className="text-[12px] font-semibold uppercase recording-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>Body</span>
               <p className="m-0 mt-2" style={{ fontSize: '13px', color: 'var(--fg-3)', lineHeight: 1.55 }}>
                 Standard markdown. Sections, code blocks, lists, examples - whatever the agent needs to do its job.
               </p>
@@ -589,7 +589,7 @@ Enter numbers to override (comma-separated), or "all": 1
           <H2 id="uninstall">uninstall</H2>
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
             Remove skills that were installed from an ENS domain. Aliases: <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>nayym remove</code>, <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>nayym rm</code>.
-            Tracks installs in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.agents/naym.json</code> so it knows exactly which folders to remove.
+            Records installs in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.agents/naym.json</code> so it knows exactly which folders to remove.
           </p>
           <Code title="Usage">{`nayym uninstall <domain> [options]
 nayym rm <domain> [options]`}</Code>
@@ -636,7 +636,7 @@ smartagent.eth 1.0.0    -
           {/* List */}
           <H2 id="list">list</H2>
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
-            Show all installed skills grouped by the ENS domain they came from. Also shows untracked skills - folders in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.agents/skills/</code> that were not installed through nayym.
+            Show all installed skills grouped by the ENS domain they came from. Also shows unrecorded skills - folders in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.agents/skills/</code> that were not installed through nayym.
           </p>
           <Code title="Usage">nayym list</Code>
           <Code title="bash">{`$ nayym list
@@ -647,10 +647,10 @@ smartagent.eth 1.0.0    -
   │   └── shell-explainer
   ├── smartagent.eth (1 skill, v1.0.0)
   │   └── git-helper
-  └── untracked (1 skill)
+  └── unrecorded (1 skill)
       └── my-custom-skill
 
-  2 domains · 5 total skills · 1 untracked`}</Code>
+  2 domains · 5 total skills · 1 unrecorded`}</Code>
 
           {/* Whoami */}
           <H2 id="whoami">whoami</H2>
@@ -686,7 +686,7 @@ smartagent.eth 1.0.0    -
           <Code title="Usage">nayym init</Code>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
             <div className="p-4 rounded-[10px]" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
-              <span className="text-[12px] font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>WalletConnect</span>
+              <span className="text-[12px] font-semibold uppercase recording-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>WalletConnect</span>
               <p className="m-0 mt-2" style={{ fontSize: '13px', color: 'var(--fg-3)', lineHeight: 1.55 }}>
                 Terminal QR code. Scan with MetaMask, Rainbow, etc. 2-minute timeout. Recommended for production.
               </p>
@@ -698,7 +698,7 @@ smartagent.eth 1.0.0    -
                   <path d="M12 9v4" />
                   <path d="M12 17h.01" />
                 </svg>
-                <span className="text-[12px] font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-mono)', color: '#d4a03a' }}>Private Key</span>
+                <span className="text-[12px] font-semibold uppercase recording-wider" style={{ fontFamily: 'var(--font-mono)', color: '#d4a03a' }}>Private Key</span>
               </div>
               <p className="m-0" style={{ fontSize: '13px', color: 'var(--fg-3)', lineHeight: 1.55 }}>
                 Only for testing. Use a burner wallet - key is stored in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>~/.nayym/config.json</code> with 600 permissions.
@@ -737,7 +737,7 @@ Choose how you want to sign transactions:
               { title: 'IPFS via Lighthouse', desc: 'Skills are tar archives uploaded to IPFS through Lighthouse Web3. The returned CID goes into the ENS text record.' },
               { title: 'The Graph Indexer', desc: 'Indexes all ENS resolvers with texts containing "skill.cid". The explore command and web UI query this subgraph.' },
               { title: 'IPFS Gateways', desc: 'Install fetches tar archives through multiple gateways: lighthouseweb3.xyz, ipfs.io, dweb.link, w3s.link. 120s timeout per gateway.' },
-              { title: 'Local Extraction', desc: 'Tar archives are extracted to ~/.agents/skills/. The root CID directory is stripped. Conflicts are detected and resolved interactively. Installs are tracked in ~/.agents/naym.json for clean uninstalls.' },
+              { title: 'Local Extraction', desc: 'Tar archives are extracted to ~/.agents/skills/. The root CID directory is stripped. Conflicts are detected and resolved interactively. Installs are recorded in ~/.agents/naym.json for clean uninstalls.' },
             ].map((s, i, arr) => (
               <div key={i} className="flex gap-4 py-4" style={{ borderBottom: i < arr.length - 1 ? '1px solid var(--line-2)' : 'none' }}>
                 <span
@@ -761,7 +761,7 @@ Choose how you want to sign transactions:
             ))}
           </div>
 
-          <H3 id="tracking">Install Tracking</H3>
+          <H3 id="recording">Install Recording</H3>
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
             Every install is recorded in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.agents/naym.json</code>. This file maps ENS domains to the skill folders they installed, enabling clean uninstalls and the <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>nayym list</code> command.
           </p>
@@ -778,15 +778,15 @@ Choose how you want to sign transactions:
 }`}</Code>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
             <div className="p-4 rounded-[10px]" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
-              <span className="text-[12px] font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>Override Behavior</span>
+              <span className="text-[12px] font-semibold uppercase recording-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>Override Behavior</span>
               <p className="m-0 mt-2" style={{ fontSize: '13px', color: 'var(--fg-3)', lineHeight: 1.55 }}>
                 When you override-install a skill from a new domain, it is removed from the old domain's entry. If the old domain ends up with 0 skills, it is removed and a message is shown.
               </p>
             </div>
             <div className="p-4 rounded-[10px]" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
-              <span className="text-[12px] font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>Untracked Skills</span>
+              <span className="text-[12px] font-semibold uppercase recording-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>Unrecorded Skills</span>
               <p className="m-0 mt-2" style={{ fontSize: '13px', color: 'var(--fg-3)', lineHeight: 1.55 }}>
-                Folders in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>~/.agents/skills/</code> that are not in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>naym.json</code> appear as "untracked" in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>nayym list</code>. These were not installed through nayym.
+                Folders in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>~/.agents/skills/</code> that are not in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>naym.json</code> appear as "unrecorded" in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>nayym list</code>. These were not installed through nayym.
               </p>
             </div>
           </div>
@@ -797,7 +797,7 @@ Choose how you want to sign transactions:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-4 rounded-[10px]" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
-              <span className="text-[12px] font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>WalletConnect</span>
+              <span className="text-[12px] font-semibold uppercase recording-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>WalletConnect</span>
               <ol className="m-0 mt-2 pl-4 flex flex-col gap-1" style={{ fontSize: '13px', color: 'var(--fg-3)', lineHeight: 1.6 }}>
                 <li>CLI generates terminal QR code</li>
                 <li>User scans with mobile wallet</li>
@@ -813,7 +813,7 @@ Choose how you want to sign transactions:
                   <path d="M12 9v4" />
                   <path d="M12 17h.01" />
                 </svg>
-                <span className="text-[12px] font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-mono)', color: '#d4a03a' }}>Private Key</span>
+                <span className="text-[12px] font-semibold uppercase recording-wider" style={{ fontFamily: 'var(--font-mono)', color: '#d4a03a' }}>Private Key</span>
               </div>
               <p className="m-0 mb-2" style={{ fontSize: '12.5px', color: '#d4a03a', lineHeight: 1.55 }}>
                 Only for testing. Use a burner wallet.
