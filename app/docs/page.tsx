@@ -31,6 +31,7 @@ const TOC: TocItem[] = [
   { id: 'architecture', label: 'System Architecture', level: 1 },
   { id: 'the-flow', label: 'The flow', level: 2 },
   { id: 'tech-stack', label: 'Tech stack', level: 2 },
+  { id: 'tracking', label: 'Install Tracking', level: 2 },
   { id: 'authentication', label: 'Authentication', level: 2 },
   { id: 'error-handling', label: 'Error handling', level: 2 },
 ];
@@ -758,6 +759,36 @@ Choose how you want to sign transactions:
             {['Node.js 20+', 'TypeScript 5.x', 'Commander.js', 'viem 2.x', 'WalletConnect', 'Lighthouse Web3', 'The Graph', 'esbuild'].map((t) => (
               <Pill key={t}>{t}</Pill>
             ))}
+          </div>
+
+          <H3 id="tracking">Install Tracking</H3>
+          <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
+            Every install is recorded in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.agents/naym.json</code>. This file maps ENS domains to the skill folders they installed, enabling clean uninstalls and the <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>nayym list</code> command.
+          </p>
+          <Code title="naym.json">{`{
+  "version": 1,
+  "installs": {
+    "neko.eth": {
+      "skills": ["git-helper", "docker-helper"],
+      "version": "1.0.0",
+      "cid": "bafybeiczxrr...df7ws2ma",
+      "installedAt": "2026-05-02T10:00:00.000Z"
+    }
+  }
+}`}</Code>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+            <div className="p-4 rounded-[10px]" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
+              <span className="text-[12px] font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>Override Behavior</span>
+              <p className="m-0 mt-2" style={{ fontSize: '13px', color: 'var(--fg-3)', lineHeight: 1.55 }}>
+                When you override-install a skill from a new domain, it is removed from the old domain's entry. If the old domain ends up with 0 skills, it is removed and a message is shown.
+              </p>
+            </div>
+            <div className="p-4 rounded-[10px]" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
+              <span className="text-[12px] font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>Untracked Skills</span>
+              <p className="m-0 mt-2" style={{ fontSize: '13px', color: 'var(--fg-3)', lineHeight: 1.55 }}>
+                Folders in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>~/.agents/skills/</code> that are not in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>naym.json</code> appear as "untracked" in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>nayym list</code>. These were not installed through nayym.
+              </p>
+            </div>
           </div>
 
           <H3 id="authentication">Authentication</H3>
