@@ -319,8 +319,8 @@ npm link`}</Code>
           <H3 id="quickstart">Quick start - 4 commands</H3>
           <div className="flex flex-col gap-0">
             {[
-              { cmd: 'nayym init', desc: 'Set up authentication. Use WalletConnect for production, private key only for testing with a burner wallet.' },
-              { cmd: 'nayym publish neko.eth --ver 1.0.0 --type group', desc: 'Publish your skills to an ENS domain' },
+              { cmd: 'nayym init', desc: 'Set up authentication. WalletConnect (recommended) or private key for testing.' },
+              { cmd: 'nayym publish --ver 1.0.0', desc: 'Publish your skills to an ENS domain (interactive domain selection)' },
               { cmd: 'nayym i alice.eth -y', desc: 'Install skills from any ENS domain' },
               { cmd: 'nayym explore', desc: 'Browse all published skills' },
             ].map((s, i, arr) => (
@@ -487,27 +487,25 @@ Explain what each hunk is doing and recommend a resolution.`}</Code>
             <Param name="--rpc &lt;url&gt;" desc="Ethereum RPC URL." />
           </div>
           <H3>Example - group</H3>
-          <Code title="bash">{`$ nayym publish neko.eth --ver 1.0.0 --type group
+          <Code title="bash">{`$ nayym publish --ver 1.0.0 --type group
 ▓ Fetching your ENS domains...
+⚠ Some names shown as [hash].eth because the ENS subgraph
+  could not decode the label. This is a subgraph limitation.
 ✓ 2 domains found
-
-Select a domain to publish to:
-  1. smartagent.eth
-  2. neko.eth
-
-Enter number: 2
+✔ Select a domain to publish to › neko.eth
 ▓ Uploading to Lighthouse (group)...
 ✓ Archive uploaded
 ✓ CID: bafybeiczxrrbqah5qbxlqo52bc5yroq5wgwrbszbkggty56av3df7ws2ma
 
 ▓ Setting ENS text records...
-✓ skill.cid     → bafybeiczxrr...df7ws2ma
-✓ skill.version → 1.0.0
-✓ skill.type    → group
+✓ skill.cid         → bafybeiczxrr...df7ws2ma
+✓ skill.version     → 1.0.0
+✓ skill.type        → group
+
 ✨ Published to neko.eth`}</Code>
           <H3>Example - single</H3>
           <Code title="bash">{`$ nayym publish smartagent.eth --ver 2.0.0 --type single \\
-    --path ~/.agents/skills/git-helper`}</Code>
+    --path ~/.agents/skills/git-helper --description "Git workflow helper"`}</Code>
 
           {/* Resolve */}
           <H2 id="resolve">resolve</H2>
@@ -625,13 +623,18 @@ nayym authentication setup
 ─────────────────────────
 
 Choose how you want to sign transactions:
-  1. WalletConnect (recommended)
-  2. Private key
+ ❯ WalletConnect (recommended)
+   Private key
 
-Enter 1 or 2: 1
+  Scan this QR code with your wallet app:
 
-▓ Generating QR code...
-✓ Scan the QR code with your wallet app`}</Code>
+  ▄▄▄▄▄▄▄  ▄▄▄▄▄  ▄▄   ▄ ...
+
+  ⚠ Make sure Sepolia is enabled in your wallet and selected when connecting.
+  Waiting for connection...
+
+✓ WalletConnect configured
+  Connected account: 0x0bd...1b8`}</Code>
 
           {/* ==================== SYSTEM ARCHITECTURE ==================== */}
           <H2 id="architecture">System Architecture</H2>
@@ -681,7 +684,8 @@ Enter 1 or 2: 1
                 <li>CLI generates terminal QR code</li>
                 <li>User scans with mobile wallet</li>
                 <li>Wallet approves connection</li>
-                <li>viem signs each setText tx</li>
+                <li>Session persists across runs — no re-scan needed</li>
+                <li>viem batches all text records into one multicall tx</li>
               </ol>
             </div>
             <div className="p-4 rounded-[10px]" style={{ border: '1px solid #d4a03a', background: 'rgba(212,160,58,0.06)' }}>
@@ -700,18 +704,19 @@ Enter 1 or 2: 1
                 <li>Key stored in ~/.nayym/config.json</li>
                 <li>viem privateKeyToAccount derives account</li>
                 <li>createWalletClient signs locally</li>
-                <li>Each setText sent via RPC</li>
+                <li>All text records batched into one multicall tx</li>
               </ol>
             </div>
           </div>
 
           <H3 id="error-handling">Error handling</H3>
           <div className="rounded-[10px] overflow-hidden" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
-            <Param name="No auth" desc="Run nayym init to set up WalletConnect (recommended) or private key for testing with a burner wallet only." />
+            <Param name="No auth" desc="Run nayym init to set up WalletConnect (recommended) or private key for testing only." />
             <Param name="No resolver" desc="The ENS domain has no resolver set." />
             <Param name="No skill.cid" desc="The domain has no skill.cid text record." />
             <Param name="Invalid semver" desc="Expected format: major.minor.patch" />
             <Param name="Insufficient funds" desc="Wallet needs Sepolia ETH for gas." />
+            <Param name="Invalid Id" desc="WalletConnect stale session. Automatically retried with a fresh connection." />
             <Param name="Download failed" desc="Could not download CID from any IPFS gateway." />
           </div>
 
