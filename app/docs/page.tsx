@@ -411,6 +411,9 @@ Explain what each hunk is doing and recommend a resolution.`}</Code>
               </p>
               <Code title="What gets published">{`git-helper/
 └── SKILL.md`}</Code>
+              <p className="m-0 mt-3" style={{ fontSize: '12.5px', color: 'var(--fg-3)', lineHeight: 1.55 }}>
+                The <code style={{ fontFamily: 'var(--font-mono)', fontSize: '11.5px', color: 'var(--fg)' }}>--name</code> flag controls the parent folder name. Defaults to the skill folder name.
+              </p>
             </div>
           </div>
 
@@ -484,6 +487,7 @@ Explain what each hunk is doing and recommend a resolution.`}</Code>
             <Param name="--ver &lt;version&gt;" desc="Required. Semver version." required />
             <Param name="--type &lt;type&gt;" desc="group or single. Default: group." />
             <Param name="--path &lt;path&gt;" desc="Path to a single skill folder. Only for --type=single." />
+            <Param name="--name &lt;name&gt;" desc="Parent folder name in the archive for single-type. Defaults to skill folder name." />
             <Param name="--description &lt;text&gt;" desc="Skill description." />
             <Param name="--author &lt;name&gt;" desc="Skill author." />
             <Param name="--rpc &lt;url&gt;" desc="Ethereum RPC URL." />
@@ -507,7 +511,11 @@ Explain what each hunk is doing and recommend a resolution.`}</Code>
 ✨ Published to neko.eth`}</Code>
           <H3>Example - single</H3>
           <Code title="bash">{`$ nayym publish smartagent.eth --ver 2.0.0 --type single \\
-    --path ~/.agents/skills/git-helper --description "Git workflow helper"`}</Code>
+    --path ~/.agents/skills/git-helper --name git-helper \\
+    --description "Git workflow helper"`}</Code>
+          <p style={{ color: 'var(--fg-3)', fontSize: '13.5px', lineHeight: 1.6 }}>
+            The <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>--name</code> flag controls the parent folder name in the archive. When omitted, you are prompted with the skill folder name as the default. This is the folder name that appears when someone installs the skill.
+          </p>
 
           {/* Resolve */}
           <H2 id="resolve">resolve</H2>
@@ -534,7 +542,7 @@ Web         https://nayym.xyz/neko`}</Code>
           {/* Install */}
           <H2 id="install">install</H2>
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
-            Install skills from an ENS domain to <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.agents/skills/</code>. Alias: <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>nayym i</code>.
+            Install skills from an ENS domain to <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.agents/skills/</code>. Alias: <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>nayym i</code>. Archives are validated before extraction — every skill folder must contain a <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>SKILL.md</code>.
           </p>
           <Code title="Usage">{`nayym install <domain> [options]
 nayym i <domain> [options]`}</Code>
@@ -747,6 +755,7 @@ Choose how you want to sign transactions:
             <Param name="Invalid semver" desc="Expected format: major.minor.patch" />
             <Param name="Insufficient funds" desc="Wallet needs Sepolia ETH for gas." />
             <Param name="Invalid Id" desc="WalletConnect stale session. Automatically retried with a fresh connection." />
+            <Param name="Invalid skill archive" desc="Missing SKILL.md in one or more skill folders." />
             <Param name="Download failed" desc="Could not download CID from any IPFS gateway." />
           </div>
 
