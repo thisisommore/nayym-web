@@ -547,7 +547,7 @@ Web         https://nayym.xyz/neko`}</Code>
           {/* Install */}
           <H2 id="install">install</H2>
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
-            Install skills from an ENS domain to <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.agents/skills/</code>. Alias: <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>nayym i</code>. Archives are validated before extraction — every skill folder must contain a <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>SKILL.md</code>.
+            Install skills from an ENS domain to <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.agents/skills/</code>. Alias: <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>nayym i</code>. Archives are validated before extraction - every skill folder must contain a <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>SKILL.md</code>.
           </p>
           <Code title="Usage">{`nayym install <domain> [options]
 nayym i <domain> [options]`}</Code>
@@ -636,7 +636,7 @@ smartagent.eth 1.0.0    -
           {/* List */}
           <H2 id="list">list</H2>
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
-            Show all installed skills grouped by the ENS domain they came from. Also shows untracked skills — folders in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.agents/skills/</code> that were not installed through nayym.
+            Show all installed skills grouped by the ENS domain they came from. Also shows untracked skills - folders in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.agents/skills/</code> that were not installed through nayym.
           </p>
           <Code title="Usage">nayym list</Code>
           <Code title="bash">{`$ nayym list
@@ -802,7 +802,7 @@ Choose how you want to sign transactions:
                 <li>CLI generates terminal QR code</li>
                 <li>User scans with mobile wallet</li>
                 <li>Wallet approves connection</li>
-                <li>Session persists across runs — no re-scan needed</li>
+                <li>Session persists across runs - no re-scan needed</li>
                 <li>viem batches all text records into one multicall tx</li>
               </ol>
             </div>
