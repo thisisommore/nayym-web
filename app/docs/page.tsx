@@ -25,6 +25,7 @@ const TOC: TocItem[] = [
   { id: 'install', label: 'install', level: 2 },
   { id: 'uninstall', label: 'uninstall', level: 2 },
   { id: 'explore', label: 'explore', level: 2 },
+  { id: 'list', label: 'list', level: 2 },
   { id: 'init', label: 'init', level: 2 },
   { id: 'architecture', label: 'System Architecture', level: 1 },
   { id: 'the-flow', label: 'The flow', level: 2 },
@@ -449,6 +450,7 @@ Explain what each hunk is doing and recommend a resolution.`}</Code>
               { cmd: 'install', desc: 'Install skills from an ENS domain', color: '#5298ff' },
               { cmd: 'uninstall', desc: 'Remove installed skills', color: '#ef4444' },
               { cmd: 'explore', desc: 'List all published skills', color: '#a78bfa' },
+              { cmd: 'list', desc: 'List installed skills', color: '#22d3ee' },
               { cmd: 'init', desc: 'Configure authentication', color: '#f472b6' },
             ].map((c) => (
               <a
@@ -627,6 +629,25 @@ neko.eth       1.0.0    Test skill publish
 smartagent.eth 1.0.0    -
 
 2 skills indexed on Sepolia`}</Code>
+
+          {/* List */}
+          <H2 id="list">list</H2>
+          <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
+            Show all installed skills grouped by the ENS domain they came from. Also shows untracked skills — folders in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.agents/skills/</code> that were not installed through nayym.
+          </p>
+          <Code title="Usage">nayym list</Code>
+          <Code title="bash">{`$ nayym list
+  Installed skills
+  ├── neko.eth (3 skills, v1.0.0)
+  │   ├── git-helper
+  │   ├── docker-helper
+  │   └── shell-explainer
+  ├── smartagent.eth (1 skill, v1.0.0)
+  │   └── git-helper
+  └── untracked (1 skill)
+      └── my-custom-skill
+
+  2 domains · 5 total skills · 1 untracked`}</Code>
 
           {/* Init */}
           <H2 id="init">init</H2>
