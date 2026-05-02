@@ -26,6 +26,7 @@ const TOC: TocItem[] = [
   { id: 'uninstall', label: 'uninstall', level: 2 },
   { id: 'explore', label: 'explore', level: 2 },
   { id: 'list', label: 'list', level: 2 },
+  { id: 'whoami', label: 'whoami', level: 2 },
   { id: 'init', label: 'init', level: 2 },
   { id: 'architecture', label: 'System Architecture', level: 1 },
   { id: 'the-flow', label: 'The flow', level: 2 },
@@ -451,6 +452,7 @@ Explain what each hunk is doing and recommend a resolution.`}</Code>
               { cmd: 'uninstall', desc: 'Remove installed skills', color: '#ef4444' },
               { cmd: 'explore', desc: 'List all published skills', color: '#a78bfa' },
               { cmd: 'list', desc: 'List installed skills', color: '#22d3ee' },
+              { cmd: 'whoami', desc: 'Show auth and ENS domains', color: '#fbbf24' },
               { cmd: 'init', desc: 'Configure authentication', color: '#f472b6' },
             ].map((c) => (
               <a
@@ -648,6 +650,32 @@ smartagent.eth 1.0.0    -
       └── my-custom-skill
 
   2 domains · 5 total skills · 1 untracked`}</Code>
+
+          {/* Whoami */}
+          <H2 id="whoami">whoami</H2>
+          <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
+            Show current authentication method, wallet address, and owned ENS domains. Alias: <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>nayym me</code>.
+          </p>
+          <Code title="Usage">nayym whoami</Code>
+          <Code title="bash">{`$ nayym me
+  Authentication
+  Method      Private key
+  Address     0x0bd...1b8
+
+  ▓ Fetching ENS domains...
+  12 domains found
+
+  • neko.eth
+  • smartagent.eth
+  • prod-code.eth
+  • dev-helper.eth
+  • ai-tools.eth
+  • code-bot.eth
+  • docker-guru.eth
+  • git-wiz.eth
+  • shell-pro.eth
+  • test-domain.eth
+    … and 2 more`}</Code>
 
           {/* Init */}
           <H2 id="init">init</H2>
