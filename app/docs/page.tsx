@@ -324,8 +324,8 @@ export default function DocsPage() {
             {[
               { cmd: 'nayym init', desc: 'Set up authentication. WalletConnect (recommended) or private key for testing.' },
               { cmd: 'nayym publish --ver 1.0.0', desc: 'Publish your skills to an ENS domain (interactive domain selection)' },
-              { cmd: 'nayym i alice.eth -y', desc: 'Install skills from any ENS domain' },
-              { cmd: 'nayym rm alice.eth', desc: 'Uninstall skills from a domain' },
+              { cmd: 'nayym i neko.eth -y', desc: 'Install skills from any ENS domain' },
+              { cmd: 'nayym rm neko.eth', desc: 'Uninstall skills from a domain' },
               { cmd: 'nayym explore', desc: 'Browse all published skills' },
             ].map((s, i, arr) => (
               <div key={i} className="flex gap-4 py-4" style={{ borderBottom: i < arr.length - 1 ? '1px solid var(--line-2)' : 'none' }}>
