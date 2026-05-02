@@ -23,6 +23,7 @@ const TOC: TocItem[] = [
   { id: 'publish', label: 'publish', level: 2 },
   { id: 'resolve', label: 'resolve', level: 2 },
   { id: 'install', label: 'install', level: 2 },
+  { id: 'uninstall', label: 'uninstall', level: 2 },
   { id: 'explore', label: 'explore', level: 2 },
   { id: 'init', label: 'init', level: 2 },
   { id: 'architecture', label: 'System Architecture', level: 1 },
@@ -321,6 +322,7 @@ export default function DocsPage() {
               { cmd: 'nayym init', desc: 'Set up authentication. WalletConnect (recommended) or private key for testing.' },
               { cmd: 'nayym publish --ver 1.0.0', desc: 'Publish your skills to an ENS domain (interactive domain selection)' },
               { cmd: 'nayym i alice.eth -y', desc: 'Install skills from any ENS domain' },
+              { cmd: 'nayym rm alice.eth', desc: 'Uninstall skills from a domain' },
               { cmd: 'nayym explore', desc: 'Browse all published skills' },
             ].map((s, i, arr) => (
               <div key={i} className="flex gap-4 py-4" style={{ borderBottom: i < arr.length - 1 ? '1px solid var(--line-2)' : 'none' }}>
@@ -442,6 +444,7 @@ Explain what each hunk is doing and recommend a resolution.`}</Code>
               { cmd: 'publish', desc: 'Publish skills to an ENS domain', color: '#9bc08a' },
               { cmd: 'resolve', desc: 'Show skill metadata for a domain', color: '#f59e0b' },
               { cmd: 'install', desc: 'Install skills from an ENS domain', color: '#5298ff' },
+              { cmd: 'uninstall', desc: 'Remove installed skills', color: '#ef4444' },
               { cmd: 'explore', desc: 'List all published skills', color: '#a78bfa' },
               { cmd: 'init', desc: 'Configure authentication', color: '#f472b6' },
             ].map((c) => (
@@ -569,6 +572,34 @@ Enter numbers to override (comma-separated), or "all": 1
 ✓ 24 files extracted
 ✓ Skill installed to ~/.agents/skills/`}</Code>
 
+          {/* Uninstall */}
+          <H2 id="uninstall">uninstall</H2>
+          <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
+            Remove skills that were installed from an ENS domain. Aliases: <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>nayym remove</code>, <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>nayym rm</code>.
+            Tracks installs in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12.5px', color: 'var(--fg)' }}>~/.agents/naym.json</code> so it knows exactly which folders to remove.
+          </p>
+          <Code title="Usage">{`nayym uninstall <domain> [options]
+nayym rm <domain> [options]`}</Code>
+          <div className="rounded-[10px] overflow-hidden" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
+            <Param name="-y, --yes" desc="Auto-confirm without prompts." />
+          </div>
+          <H3>Example</H3>
+          <Code title="bash">{`$ nayym rm neko.eth
+  Skills to remove:
+    git-helper
+    docker-helper
+
+  Remove 2 skill folders from neko.eth … no
+
+  Aborted.`}</Code>
+          <Code title="bash">{`$ nayym rm neko.eth -y
+  Skills to remove:
+    git-helper
+    docker-helper
+
+  ✓ Removed 2 skill folders
+  ✓ Uninstalled neko.eth`}</Code>
+
           {/* Explore */}
           <H2 id="explore">explore</H2>
           <p style={{ color: 'var(--fg-2)', fontSize: '14.5px', lineHeight: 1.65 }}>
@@ -648,7 +679,7 @@ Choose how you want to sign transactions:
               { title: 'IPFS via Lighthouse', desc: 'Skills are tar archives uploaded to IPFS through Lighthouse Web3. The returned CID goes into the ENS text record.' },
               { title: 'The Graph Indexer', desc: 'Indexes all ENS resolvers with texts containing "skill.cid". The explore command and web UI query this subgraph.' },
               { title: 'IPFS Gateways', desc: 'Install fetches tar archives through multiple gateways: lighthouseweb3.xyz, ipfs.io, dweb.link, w3s.link. 120s timeout per gateway.' },
-              { title: 'Local Extraction', desc: 'Tar archives are extracted to ~/.agents/skills/. The root CID directory is stripped. Conflicts are detected and resolved interactively.' },
+              { title: 'Local Extraction', desc: 'Tar archives are extracted to ~/.agents/skills/. The root CID directory is stripped. Conflicts are detected and resolved interactively. Installs are tracked in ~/.agents/naym.json for clean uninstalls.' },
             ].map((s, i, arr) => (
               <div key={i} className="flex gap-4 py-4" style={{ borderBottom: i < arr.length - 1 ? '1px solid var(--line-2)' : 'none' }}>
                 <span
