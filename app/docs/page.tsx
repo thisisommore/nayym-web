@@ -313,8 +313,7 @@ export default function DocsPage() {
           </p>
 
           <H3 id="install-cli">Install the CLI</H3>
-          <Code title="bash">{`npm install -g nayym
-npm link`}</Code>
+          <Code title="bash">{`npm install -g nayym`}</Code>
 
           <H3 id="quickstart">Quick start - 4 commands</H3>
           <div className="flex flex-col gap-0">
