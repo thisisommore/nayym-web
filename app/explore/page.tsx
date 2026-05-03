@@ -3,6 +3,8 @@ import { fetchDomainsWithMetadata } from '../lib/actions';
 import { ExploreList } from '../components/ExploreList';
 import { ThemeToggle } from '../components/ThemeToggle';
 
+export const dynamic = 'force-dynamic';
+
 export default async function ExplorePage() {
   const initialDomains = await fetchDomainsWithMetadata(0, 20);
 
