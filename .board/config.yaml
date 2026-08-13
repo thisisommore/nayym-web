@@ -1,0 +1,4 @@
+container: web
+command: pnpm lint && pnpm exec tsc --noEmit
+timeout_secs: 600
+healthy_timeout_secs: 180
