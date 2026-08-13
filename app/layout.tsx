@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeInit } from "./components/ThemeInit";
+import { WipBanner } from "./components/WipBanner";
 
 export const metadata: Metadata = {
   title: "Nayym - ENS Skill Store",
@@ -55,6 +56,7 @@ export default function RootLayout({
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
         <ThemeInit />
+        <WipBanner />
         {children}
       </body>
     </html>
