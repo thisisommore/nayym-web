@@ -1,18 +1,26 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 
 type Theme = 'light' | 'dark' | 'system';
 
-export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>('system');
-  const [mounted, setMounted] = useState(false);
+function useMounted() {
+  return useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+}
 
-  useEffect(() => {
-    setMounted(true);
+export function ThemeToggle() {
+  const mounted = useMounted();
+  const [theme, setTheme] = useState<Theme>('system');
+  const [readSaved, setReadSaved] = useState(false);
+  if (mounted && !readSaved) {
+    setReadSaved(true);
     const saved = localStorage.getItem('nayym-theme') as Theme | null;
     if (saved) setTheme(saved);
-  }, []);
+  }
 
   useEffect(() => {
     const root = document.documentElement;

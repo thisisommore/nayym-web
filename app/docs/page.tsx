@@ -780,13 +780,13 @@ Choose how you want to sign transactions:
             <div className="p-4 rounded-[10px]" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
               <span className="text-[12px] font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>Override Behavior</span>
               <p className="m-0 mt-2" style={{ fontSize: '13px', color: 'var(--fg-3)', lineHeight: 1.55 }}>
-                When you override-install a skill from a new domain, it is removed from the old domain's entry. If the old domain ends up with 0 skills, it is removed and a message is shown.
+                When you override-install a skill from a new domain, it is removed from the old domain&apos;s entry. If the old domain ends up with 0 skills, it is removed and a message is shown.
               </p>
             </div>
             <div className="p-4 rounded-[10px]" style={{ border: '1px solid var(--line)', background: 'var(--bg-elev)' }}>
               <span className="text-[12px] font-semibold uppercase tracking-wider" style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-4)' }}>Unmanaged Skills</span>
               <p className="m-0 mt-2" style={{ fontSize: '13px', color: 'var(--fg-3)', lineHeight: 1.55 }}>
-                Folders in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>~/.agents/skills/</code> that are not in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>naym.json</code> appear as "unmanaged" in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>nayym list</code>. These were not installed through nayym.
+                Folders in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>~/.agents/skills/</code> that are not in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>naym.json</code> appear as &quot;unmanaged&quot; in <code style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--fg)' }}>nayym list</code>. These were not installed through nayym.
               </p>
             </div>
           </div>

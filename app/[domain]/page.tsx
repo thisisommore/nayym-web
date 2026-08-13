@@ -21,7 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { domain } = await params;
   const ensDomain = normalizeDomain(domain);
-  let title = `${ensDomain} - Nayym`;
+  const title = `${ensDomain} - Nayym`;
   let description = `Browse skills published on ${ensDomain}`;
 
   try {

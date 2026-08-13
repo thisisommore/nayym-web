@@ -117,7 +117,7 @@ function getAllDirPaths(nodes: TreeNode[]): string[] {
   return paths;
 }
 
-export function DetailTabs({ tree, cid, metadata }: DetailTabsProps) {
+export function DetailTabs({ tree, metadata }: DetailTabsProps) {
   const isSingle = metadata.type === 'single';
   const [tab, setTab] = useState<'skill' | 'files' | 'ens'>(isSingle ? 'skill' : 'files');
   const skillMd = findSkillMd(tree);
