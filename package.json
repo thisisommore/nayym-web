@@ -18,6 +18,9 @@
     "tar-stream": "^3.1.8",
     "viem": "^2.48.4"
   },
+  "pnpm": {
+    "onlyBuiltDependencies": ["sharp", "unrs-resolver"]
+  },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/adm-zip": "^0.5.8",
